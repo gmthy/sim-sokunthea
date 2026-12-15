@@ -1387,6 +1387,13 @@
               <label for="set-ins-rate" class="block text-[11px] opacity-75 mb-1">អត្រាធានារ៉ាប់រង (%/ខែ)</label>
               <input id="set-ins-rate" type="text" inputmode="decimal" class="theme-input font-num px-3 py-2 rounded-xl text-xs font-bold" />
             </div>
+            <div class="col-span-2">
+              <label for="set-ins-base" class="block text-[11px] opacity-75 mb-1">ធានារ៉ាប់រងគិតលើ</label>
+              <select id="set-ins-base" class="theme-input px-3 py-2 rounded-xl text-xs font-bold">
+                <option value="price">តម្លៃទូរស័ព្ទទាំងមូល (ដូចប្រព័ន្ធចាស់)</option>
+                <option value="financed">ប្រាក់នៅសល់ (ក្រោយដកកក់)</option>
+              </select>
+            </div>
             <div>
               <label for="set-min-int" class="block text-[11px] opacity-75 mb-1">ខែការប្រាក់អប្បបរមា</label>
               <input id="set-min-int" type="text" inputmode="numeric" class="theme-input font-num px-3 py-2 rounded-xl text-xs font-bold" />
@@ -1553,6 +1560,7 @@
         rates: {
           interestRate: 5.5,
           insuranceRate: 1.8,
+          insuranceBase: 'price',
           minInterestMonths: 3,
           defaultAdminFee: 8,
           rateMode: 'auto',
@@ -2162,6 +2170,7 @@
 
         if ($('set-int-rate')) $('set-int-rate').value = state.rates.interestRate;
         if ($('set-ins-rate')) $('set-ins-rate').value = state.rates.insuranceRate;
+        if ($('set-ins-base')) $('set-ins-base').value = state.rates.insuranceBase === 'financed' ? 'financed' : 'price';
         if ($('set-min-int')) $('set-min-int').value = state.rates.minInterestMonths;
         if ($('set-default-admin')) $('set-default-admin').value = state.rates.defaultAdminFee;
 
@@ -2282,13 +2291,16 @@
 
         // Financed Principal P
         const P = Math.max(0, effectivePrice - downPayment - tradeInVal);
-        const monthlyInterest = P * (intRate / 100);
-        const monthlyInsurance = hasIns ? P * (insRate / 100) : 0;
+        // រាល់ចំនួនទាំងអស់បង្គត់ជាសេនសិន ដូចតារាងចាស់ (ប្រាក់ដើម + ការប្រាក់ + ធានា = ប្រាក់បង់ប្រចាំខែ)
+        const r2 = (x) => Math.round(x * 100) / 100;
+        const monthlyInterest = r2(P * (intRate / 100));
+        const insBaseAmount = state.rates.insuranceBase === 'financed' ? P : effectivePrice;
+        const monthlyInsurance = hasIns ? r2(insBaseAmount * (insRate / 100)) : 0;
 
         // Render 5-Term Comparison Strip
         const cmpTerms = [3, 6, 8, 9, 12];
         $('term-compare-grid').innerHTML = cmpTerms.map((tm) => {
-          const mp = price > 0 ? (P / tm) + monthlyInterest + monthlyInsurance : 0;
+          const mp = price > 0 ? r2(P / tm) + monthlyInterest + monthlyInsurance : 0;
           const act = tm === months;
           return '<button type="button" data-cmp-m="' + tm + '" class="cmp-term-btn p-2 rounded-xl border text-center transition cursor-pointer ' +
             (act ? 'accent-btn border-transparent shadow-sm' : 'border-current/15 bg-black/15 hover:border-[#d4af37]/50') + '">' +
@@ -2340,7 +2352,7 @@
           return;
         }
 
-        const monthlyPrincipal = P / months;
+        const monthlyPrincipal = r2(P / months);
         const monthlyTotal = monthlyPrincipal + monthlyInterest + monthlyInsurance;
         const monthlyKHR = fmtKHR(monthlyTotal);
 
@@ -2353,9 +2365,11 @@
         let firstPayoff = 0;
         const scheduleRows = [];
         const minIntCap = Math.min(minIntM, months);
+        const principalStep = monthlyPrincipal;
 
         for (let k = 1; k <= months; k++) {
-          const remainingPrincipal = P * ((months - k + 1) / months);
+          // បង្គត់ប្រាក់ដើមប្រចាំខែជាសេនសិន (ដូចតារាងចាស់) ទើបដកទៅមុខ
+          const remainingPrincipal = Math.max(0, Math.round((P - principalStep * (k - 1)) * 100) / 100);
           const interestMonthsCharged = Math.max(1, minIntCap - k + 1);
           const payoff = remainingPrincipal + (interestMonthsCharged * monthlyInterest) + monthlyInsurance;
           if (k === 1) firstPayoff = payoff;
@@ -2387,7 +2401,7 @@
         setTxt('vip-price', fmtUSD(effectivePrice));
         setTxt('vip-financed', fmtUSD(P));
         [6, 8, 12].forEach((tm) => {
-          const mp = (P / tm) + monthlyInterest + monthlyInsurance;
+          const mp = r2(P / tm) + monthlyInterest + monthlyInsurance;
           setTxt('vip-m' + tm, fmtUSD(mp));
           setTxt('vip-m' + tm + '-khr', fmtKHR(mp));
         });
@@ -2421,8 +2435,10 @@
           setTxt('reverse-result-txt', 'បញ្ចូលតម្លៃទូរស័ព្ទ និងលុយដែលភ្ញៀវចង់បង់ប្រចាំខែ');
           return;
         }
-        const rateSum = (1 / months) + (state.rates.interestRate / 100) + (state.hasInsurance ? state.rates.insuranceRate / 100 : 0);
-        const maxP = target / rateSum;
+        const insOnPrice = state.rates.insuranceBase !== 'financed';
+        const insFixed = (state.hasInsurance && insOnPrice) ? effPrice * (state.rates.insuranceRate / 100) : 0;
+        const rateSum = (1 / months) + (state.rates.interestRate / 100) + ((state.hasInsurance && !insOnPrice) ? state.rates.insuranceRate / 100 : 0);
+        const maxP = Math.max(0, (target - insFixed) / rateSum);
         const neededDeposit = Math.max(0, Math.ceil((effPrice - tradeIn - maxP) * 100) / 100);
         computedReverseDeposit = Math.min(effPrice, neededDeposit);
         setTxt('reverse-result-txt', '👉 ដើម្បីបង់ ≈ ' + fmtUSD(target) + '/ខែ (' + months + 'ខែ) ត្រូវកក់ប្រហែល: ' + fmtUSD(computedReverseDeposit));
@@ -3241,6 +3257,7 @@
           };
           state.rates.interestRate = parseNum($('set-int-rate').value);
           state.rates.insuranceRate = parseNum($('set-ins-rate').value);
+          state.rates.insuranceBase = $('set-ins-base').value === 'financed' ? 'financed' : 'price';
           state.rates.minInterestMonths = Math.max(1, Math.round(parseNum($('set-min-int').value) || 3));
           state.rates.defaultAdminFee = parseNum($('set-default-admin').value);
           if (state.rates.rateMode === 'manual') {
