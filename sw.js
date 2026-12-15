@@ -1,4 +1,4 @@
-// Service Worker — ស៊ឹម សុគន្ធា (offline + បើកលឿន)
+// Service Worker — ស៊ីម សុគន្ធា (offline + បើកលឿន)
 const VERSION = 'skt-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
