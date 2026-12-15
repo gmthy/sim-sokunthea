@@ -1,22 +1,23 @@
 # ស៊ីម សុគន្ធា — ប្រព័ន្ធគណនាបង់រំលស់
 
-## របៀបដាក់ឱ្យប្រើបានភ្លាមៗ (GitHub Pages)
-1. បង្កើត Repository ថ្មីលើ GitHub (ឧ. `sim-sokunthea`) → Public
-2. Upload ឯកសារទាំងអស់ក្នុងថតនេះ (រួមទាំង `.nojekyll`) ទៅ root នៃ repo
-3. Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save
-4. រង់ចាំ ១-២ នាទី លីងរបស់អ្នកនឹងមានរូបភាព៖
-   `https://USERNAME.github.io/sim-sokunthea/`
+លីងប្រើ: https://gmthy.github.io/sim-sokunthea/
 
-> ⚠️ ត្រូវប្រើលីង `github.io` ប៉ុណ្ណោះ។ លីង `github.com/.../blob/...` ឬ `raw.githubusercontent.com` នឹងបង្ហាញជាកូដ មិនមែនជាកម្មវិធីទេ។
+## អាប់ដេតកំណែថ្មី
+1. បើក repo `sim-sokunthea` → Add file → Upload files
+2. ទាញឯកសារទាំង ៥ នេះចូល (ជំនួសឯកសារចាស់): `index.html`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`
+3. Commit changes → រង់ចាំ ១-២ នាទី
+4. (ជម្រើស) លុប `icon.svg` ចាស់ ព្រោះលែងប្រើ
+
+## មុខងារសំខាន់
+- ចុចរូប QR លើតារាង → ពង្រីកឱ្យភ្ញៀវស្កេន (មានលេខគណនី + ប៊ូតុងចម្លង)
+- 🗂️ ប្រវត្តិ → "📋 តាមដាន": ចុចលេខខែ = បានបង់, មើលអ្នកយឺត, ចម្លងសាររំលឹក, ទូរស័ព្ទ
+- ការកំណត់ → "បញ្ជីម៉ូដែល & តម្លៃ": វាយឈ្មោះម៉ូដែល ប្រព័ន្ធដាក់តម្លៃឱ្យស្វ័យប្រវត្តិ
+- Backup JSON រួមទាំងប្រវត្តិ និងការបង់ប្រាក់
+
+## ប្តូរព័ត៌មានហាង (លេខទូរស័ព្ទ, ABA, ឡូកូ, QR)
+ព័ត៌មានទាំងនេះនៅក្នុង `index.html` ត្រង់ `window.__SKT_BAKED_CONFIG__`។
+ពេលកែ ត្រូវប្តូរលេខ `version` ឱ្យធំជាងមុន ទើបឧបករណ៍ទាំងអស់ទទួលព័ត៌មានថ្មី។
 
 ## ដំឡើងលើទូរស័ព្ទ
 - iPhone (Safari): Share → Add to Home Screen
 - Android (Chrome): ⋮ → Install app
-
-## ឯកសារ
-| ឯកសារ | តួនាទី |
-|---|---|
-| index.html | កម្មវិធីទាំងមូល |
-| manifest.webmanifest, icon-*.png, icon.svg | ដំឡើងជា App + រូបតំណាង |
-| sw.js | បើកលឿន និងប្រើបានពេលអ៊ីនធឺណិតខ្សោយ |
-| .nojekyll | ឱ្យ GitHub Pages បម្រើឯកសារដោយផ្ទាល់ |
