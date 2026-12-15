@@ -1,0 +1,3316 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ស៊ឹម សុគន្ធា" />
+  <meta name="theme-color" content="#0f1420" />
+  <meta name="description" content="ប្រព័ន្ធគណនាបង់រំលស់ទូរស័ព្ទដៃ ស៊ឹម សុគន្ធា — គណនាភ្លាមៗ ចេញតារាងបង់ប្រាក់ ស្អាតៗ ផ្ញើតាម Telegram បាន" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ស៊ឹម សុគន្ធា — ប្រព័ន្ធគណនាបង់រំលស់" />
+  <meta property="og:description" content="គណនាបង់រំលស់ទូរស័ព្ទដៃភ្លាមៗ លឿន ត្រឹមត្រូវ ស្អាត" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link id="pwa-manifest-link" rel="manifest" href="manifest.webmanifest" />
+  <title>លក់ទូរស័ព្ទដៃទំនើប ស៊ឹម សុគន្ធា — ប្រព័ន្ធគណនាបង់រំលស់</title>
+
+  <!-- Google Fonts: Kantumruy Pro, Moul, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- html2canvas 1.4.1 for crisp 2.5x PNG export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            khmer: ['"Kantumruy Pro"', 'sans-serif'],
+            moul: ['"Moul"', '"Kantumruy Pro"', 'serif'],
+            num: ['"Plus Jakarta Sans"', '"Kantumruy Pro"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       1. 8 ULTRA-LUXURY THEMES (LUXURY FINTECH x ROYAL KHMER GOLD)
+    ===================================================================== */
+    :root,
+    body[data-theme="obsidian-gold"] {
+      --app-bg: radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.22), transparent 40%),
+                radial-gradient(circle at 88% 16%, rgba(245, 224, 142, 0.12), transparent 38%),
+                linear-gradient(155deg, #07090e 0%, #0f1420 52%, #171108 100%);
+      --card-bg: rgba(16, 20, 31, 0.84);
+      --card-border: rgba(212, 175, 55, 0.28);
+      --input-bg: rgba(8, 11, 18, 0.82);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.18);
+      --accent-grad: linear-gradient(135deg, #f8e59d 0%, #d4af37 52%, #9a6f0c 100%);
+      --accent-btn-text: #12151e;
+      --hero-bg: linear-gradient(135deg, #101522 0%, #1c2438 55%, #2b200c 100%);
+      --poster-bg: linear-gradient(160deg, #fffdf8 0%, #faf3e3 55%, #fffdf8 100%);
+      --poster-text: #14171f;
+      --poster-header: linear-gradient(135deg, #0e121c 0%, #1e2638 58%, #2b200d 100%);
+      --kbach-color: #c89b2b;
+    }
+
+    body[data-theme="apple-titanium"] {
+      --app-bg: radial-gradient(circle at 15% 10%, rgba(148, 163, 184, 0.18), transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.16), transparent 42%),
+                linear-gradient(160deg, #090b10 0%, #131722 50%, #1c202b 100%);
+      --card-bg: rgba(24, 28, 38, 0.82);
+      --card-border: rgba(226, 232, 240, 0.18);
+      --input-bg: rgba(12, 15, 22, 0.82);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #e2e8f0;
+      --accent-soft: rgba(129, 140, 248, 0.22);
+      --accent-grad: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 55%, #94a3b8 100%);
+      --accent-btn-text: #0f172a;
+      --hero-bg: linear-gradient(135deg, #161b26 0%, #232a3b 55%, #1e1b4b 100%);
+      --poster-bg: linear-gradient(160deg, #ffffff 0%, #f1f5f9 55%, #ffffff 100%);
+      --poster-text: #0f172a;
+      --poster-header: linear-gradient(135deg, #111827 0%, #1f2937 58%, #312e81 100%);
+      --kbach-color: #6366f1;
+    }
+
+    body[data-theme="pearl-ivory"] {
+      --app-bg: radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.14), transparent 40%),
+                radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.10), transparent 40%),
+                linear-gradient(160deg, #fdfbf7 0%, #f6f0e4 55%, #ffffff 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --card-border: rgba(184, 134, 11, 0.24);
+      --input-bg: rgba(248, 245, 238, 0.96);
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --accent: #b8860b;
+      --accent-soft: rgba(184, 134, 11, 0.14);
+      --accent-grad: linear-gradient(135deg, #f3d981 0%, #c8961e 55%, #9a6f0c 100%);
+      --accent-btn-text: #1c1917;
+      --hero-bg: linear-gradient(135deg, #1e1a14 0%, #332a1d 55%, #1c1811 100%);
+      --poster-bg: linear-gradient(160deg, #ffffff 0%, #fcf7ea 55%, #ffffff 100%);
+      --poster-text: #1c1811;
+      --poster-header: linear-gradient(135deg, #231d13 0%, #3b2f1c 60%, #1f1910 100%);
+      --kbach-color: #b8860b;
+    }
+
+    body[data-theme="royal-emerald"] {
+      --app-bg: radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.20), transparent 40%),
+                radial-gradient(circle at 88% 15%, rgba(212, 175, 55, 0.16), transparent 38%),
+                linear-gradient(160deg, #031510 0%, #06281e 52%, #0a1f16 100%);
+      --card-bg: rgba(6, 34, 26, 0.84);
+      --card-border: rgba(212, 175, 55, 0.28);
+      --input-bg: rgba(3, 20, 15, 0.84);
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --accent: #d4af37;
+      --accent-soft: rgba(16, 185, 129, 0.20);
+      --accent-grad: linear-gradient(135deg, #f7e49c 0%, #d4af37 52%, #a67c00 100%);
+      --accent-btn-text: #042017;
+      --hero-bg: linear-gradient(135deg, #04241b 0%, #0a3d2e 55%, #192b1d 100%);
+      --poster-bg: linear-gradient(160deg, #f6fffb 0%, #ebf9f2 55%, #fffdf6 100%);
+      --poster-text: #06291f;
+      --poster-header: linear-gradient(135deg, #04241b 0%, #0b4433 60%, #173121 100%);
+      --kbach-color: #b88a1e;
+    }
+
+    body[data-theme="midnight-sapphire"] {
+      --app-bg: radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.20), transparent 40%),
+                radial-gradient(circle at 88% 15%, rgba(245, 158, 11, 0.14), transparent 38%),
+                linear-gradient(160deg, #040b18 0%, #0a1931 52%, #0e1428 100%);
+      --card-bg: rgba(10, 25, 49, 0.84);
+      --card-border: rgba(56, 189, 248, 0.26);
+      --input-bg: rgba(5, 14, 30, 0.86);
+      --text-main: #f0f9ff;
+      --text-muted: #93c5fd;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --accent-grad: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 52%, #0284c7 100%);
+      --accent-btn-text: #041326;
+      --hero-bg: linear-gradient(135deg, #071936 0%, #0f2d5c 55%, #172554 100%);
+      --poster-bg: linear-gradient(160deg, #f7fbff 0%, #edf6ff 55%, #fffdf6 100%);
+      --poster-text: #0c1f38;
+      --poster-header: linear-gradient(135deg, #071936 0%, #103266 60%, #1e1b4b 100%);
+      --kbach-color: #0284c7;
+    }
+
+    body[data-theme="angkor-violet"] {
+      --app-bg: radial-gradient(circle at 12% 10%, rgba(192, 38, 211, 0.20), transparent 40%),
+                radial-gradient(circle at 88% 15%, rgba(244, 114, 182, 0.14), transparent 38%),
+                linear-gradient(160deg, #12071f 0%, #240e3d 52%, #1c0b29 100%);
+      --card-bg: rgba(36, 14, 61, 0.84);
+      --card-border: rgba(244, 114, 182, 0.28);
+      --input-bg: rgba(18, 7, 31, 0.86);
+      --text-main: #fdf4ff;
+      --text-muted: #e9d5ff;
+      --accent: #f472b6;
+      --accent-soft: rgba(244, 114, 182, 0.20);
+      --accent-grad: linear-gradient(135deg, #fbcfe8 0%, #f472b6 52%, #d946ef 100%);
+      --accent-btn-text: #240e3d;
+      --hero-bg: linear-gradient(135deg, #210b38 0%, #3b1463 55%, #2d1042 100%);
+      --poster-bg: linear-gradient(160deg, #fdfaff 0%, #f4ecff 55%, #fffaf2 100%);
+      --poster-text: #1e1133;
+      --poster-header: linear-gradient(135deg, #240f40 0%, #3d186b 58%, #29133d 100%);
+      --kbach-color: #c026d3;
+    }
+
+    body[data-theme="rose-boutique"] {
+      --app-bg: radial-gradient(circle at 15% 10%, rgba(244, 114, 182, 0.18), transparent 40%),
+                radial-gradient(circle at 85% 18%, rgba(251, 191, 36, 0.12), transparent 40%),
+                linear-gradient(160deg, #fff7fa 0%, #fce7f3 55%, #fffbfd 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --card-border: rgba(219, 39, 119, 0.22);
+      --input-bg: rgba(255, 245, 249, 0.96);
+      --text-main: #3b1327;
+      --text-muted: #831843;
+      --accent: #db2777;
+      --accent-soft: rgba(219, 39, 119, 0.14);
+      --accent-grad: linear-gradient(135deg, #f9a8d4 0%, #ec4899 55%, #be185d 100%);
+      --accent-btn-text: #ffffff;
+      --hero-bg: linear-gradient(135deg, #4a1533 0%, #752150 55%, #571d46 100%);
+      --poster-bg: linear-gradient(160deg, #ffffff 0%, #fff1f7 55%, #fdf4ff 100%);
+      --poster-text: #381527;
+      --poster-header: linear-gradient(135deg, #4a1533 0%, #752150 60%, #571d46 100%);
+      --kbach-color: #db2777;
+    }
+
+    body[data-theme="cyber-carbon"] {
+      --app-bg: radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.14), transparent 38%),
+                radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.12), transparent 38%),
+                linear-gradient(160deg, #050507 0%, #111216 55%, #090a0d 100%);
+      --card-bg: rgba(20, 21, 26, 0.88);
+      --card-border: rgba(212, 175, 55, 0.24);
+      --input-bg: rgba(10, 11, 14, 0.90);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.18);
+      --accent-grad: linear-gradient(135deg, #fde047 0%, #eab308 55%, #a16207 100%);
+      --accent-btn-text: #09090b;
+      --hero-bg: linear-gradient(135deg, #0f1115 0%, #181b22 55%, #1c1910 100%);
+      --poster-bg: linear-gradient(160deg, #ffffff 0%, #f4f4f5 55%, #ffffff 100%);
+      --poster-text: #18181b;
+      --poster-header: linear-gradient(135deg, #09090b 0%, #181b22 60%, #27200e 100%);
+      --kbach-color: #eab308;
+    }
+
+    /* =====================================================================
+       2. GLOBAL BASE & GLASSMORPHISM
+    ===================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Kantumruy Pro', sans-serif;
+      color: var(--text-main);
+      background: var(--app-bg);
+      min-height: 100vh;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .font-num {
+      font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-moul {
+      font-family: 'Moul', 'Kantumruy Pro', serif;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 14px 38px -14px rgba(0, 0, 0, 0.32);
+    }
+
+    .theme-input {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    input[type="date"] {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+    }
+
+    .accent-btn {
+      background: var(--accent-grad);
+      color: var(--accent-btn-text);
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      top: -32%;
+      right: -12%;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(245, 224, 142, 0.22) 0%, rgba(245, 224, 142, 0) 70%);
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       3. DUAL EXPORTABLE POSTERS & 5 KHMER FRAMES
+    ===================================================================== */
+    .export-poster {
+      position: relative;
+      background: var(--poster-bg);
+      color: var(--poster-text);
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .poster-bg-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
+      z-index: 0;
+      display: none;
+    }
+
+    .poster-bg-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+    }
+
+    .poster-content-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-header-banner {
+      background: var(--poster-header);
+    }
+
+    .export-poster[data-frame="kbach-royal"] {
+      border: 3px solid var(--kbach-color);
+      box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.42), inset 0 0 0 6px rgba(212, 175, 55, 0.18);
+    }
+    .export-poster[data-frame="double-gold"] {
+      border: 5px double var(--kbach-color);
+      box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.38), inset 0 0 0 4px rgba(212, 175, 55, 0.20);
+    }
+    .export-poster[data-frame="apple-minimal"] {
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.28);
+    }
+    .export-poster[data-frame="diamond-luxe"] {
+      border: 3px solid var(--kbach-color);
+      outline: 2px dashed rgba(212, 175, 55, 0.55);
+      outline-offset: -8px;
+      box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.45);
+    }
+    .export-poster[data-frame="none"] {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.22);
+    }
+
+    .kbach-corner {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      z-index: 4;
+      pointer-events: none;
+      color: var(--kbach-color);
+      opacity: 0.92;
+    }
+    .kbach-tl { top: 6px; left: 6px; }
+    .kbach-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .kbach-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .kbach-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    /* =====================================================================
+       4. DRAGGABLE STICKER LAYER
+    ===================================================================== */
+    .sticker-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .placed-sticker {
+      position: absolute;
+      pointer-events: auto;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transform-origin: center center;
+    }
+
+    .placed-sticker:active { cursor: grabbing; }
+
+    .placed-sticker.is-selected {
+      outline: 2px dashed #eab308;
+      outline-offset: 4px;
+      border-radius: 12px;
+      z-index: 30;
+    }
+
+    .sticker-controls {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: #14171f;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
+      padding: 3px 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      z-index: 40;
+    }
+
+    .placed-sticker.is-selected .sticker-controls { display: flex; }
+
+    .sticker-ctrl-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sticker-ctrl-btn:hover { background: #d4af37; color: #14171f; }
+    .sticker-ctrl-btn.del-btn:hover { background: #ef4444; color: #ffffff; }
+
+    .exporting-mode .placed-sticker.is-selected { outline: none !important; }
+    .exporting-mode .sticker-controls { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .thin-scroll::-webkit-scrollbar { height: 5px; width: 5px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.38); border-radius: 999px; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin-once { animation: spin 0.7s linear infinite; }
+
+    /* Clean A4 Print CSS */
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding-bottom: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      #main-grid { display: block !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      .export-poster { box-shadow: none !important; width: 100% !important; margin: 0 !important; }
+      .placed-sticker.is-selected { outline: none !important; }
+      .sticker-controls { display: none !important; }
+    }
+  </style>
+</head>
+<body data-theme="obsidian-gold" class="pb-24 lg:pb-12">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-box" class="no-print fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[120] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-sm"></div>
+
+  <!-- =====================================================================
+       1. SLEEK STICKY HEADER BAR
+  ===================================================================== -->
+  <header class="no-print sticky top-0 z-40 glass-card border-x-0 border-t-0 rounded-none">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Shop Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[#d4af37] bg-[#14171f] overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+          <img id="hdr-logo-img" class="w-full h-full object-cover hidden" alt="Logo" />
+          <svg id="hdr-logo-svg" class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldCrestHdr" x1="8" y1="8" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff0a8"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#9a6f0c"/>
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="40" r="37" stroke="url(#goldCrestHdr)" stroke-width="2" fill="#141822"/>
+            <path d="M44.5 14C42 14.2 39.2 16 37.8 18.5C36.5 20.8 35.8 23.8 36.4 26.4C39.2 26.5 42 24.8 43.4 22.3C44.8 19.9 45.3 16.8 44.5 14Z" fill="url(#goldCrestHdr)"/>
+            <path d="M53.5 29C51 25.8 47.2 24.2 43.6 24.2C40.4 24.2 38.6 25.8 36.4 25.8C34.1 25.8 32 24.3 29.1 24.3C25.5 24.3 21.6 26.6 19.7 30.4C15.8 37.7 18.7 48.6 22.5 54.2C24.4 57 26.6 60 29.5 59.9C32.3 59.8 33.4 58.1 36.6 58.1C39.8 58.1 40.8 59.9 43.7 59.8C46.7 59.7 48.6 57.1 50.5 54.3C52.6 51.2 53.5 48.2 53.6 48C53.5 47.9 47.7 45.6 47.6 39C47.5 33.4 52.2 30.8 52.4 30.6C49.8 26.9 53.5 29 53.5 29Z" stroke="url(#goldCrestHdr)" stroke-width="2.4" fill="none"/>
+            <text x="40" y="45" text-anchor="middle" fill="#fff0a8" font-family="'Kantumruy Pro', sans-serif" font-size="9" font-weight="700">ស៊ឹម សុគន្ធា</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="hdr-shop-name" class="font-moul text-xs sm:text-base text-[#eab308] truncate leading-snug">ស៊ឹម សុគន្ធា</h1>
+          <button id="btn-hdr-refresh-rate" type="button" title="ចុចដើម្បីទាញអត្រាប្តូរប្រាក់ធនាគារថ្មី" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-num font-semibold opacity-80 hover:opacity-100 transition cursor-pointer">
+            <span>🏦</span>
+            <span id="hdr-rate-text">1$ = 4,050 ៛</span>
+            <span id="hdr-rate-spin" class="inline-block text-[10px]">🔄</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Controls: History, New Customer, Settings (Unlocked) -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-open-history" type="button" title="ប្រវត្តិគណនា" class="inline-flex items-center justify-center gap-1 px-2.5 h-9 rounded-xl text-xs font-bold border border-current/15 bg-black/15 hover:bg-black/25 transition cursor-pointer">
+          <span>🗂️</span>
+          <span class="hidden sm:inline">ប្រវត្តិ</span>
+        </button>
+
+        <button id="btn-new-customer" type="button" title="ភ្ញៀវថ្មី (សម្អាតតម្លៃ)" class="inline-flex items-center justify-center gap-1 px-2.5 h-9 rounded-xl text-xs font-bold border border-[#d4af37]/35 bg-[#d4af37]/15 hover:bg-[#d4af37]/25 transition cursor-pointer">
+          <span>✨</span>
+          <span class="hidden sm:inline">ភ្ញៀវថ្មី</span>
+        </button>
+
+        <button id="btn-open-settings" type="button" class="accent-btn inline-flex items-center gap-1.5 px-3 sm:px-3.5 h-9 rounded-xl text-xs font-extrabold shadow-md hover:brightness-105 transition cursor-pointer">
+          <span>⚙️</span>
+          <span>ការកំណត់</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. MAIN WORKSPACE GRID
+  ===================================================================== -->
+  <main id="main-grid" class="max-w-7xl mx-auto px-3 sm:px-5 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT COLUMN: HERO SUMMARY + MULTI-TERM STRIP + CALCULATOR -->
+    <div class="no-print lg:col-span-5 space-y-3.5 w-full min-w-0">
+
+      <!-- 2A. HERO LIVE SUMMARY CARD -->
+      <section class="hero-card rounded-2xl p-4 sm:p-5 text-white shadow-2xl space-y-3">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-semibold text-[#f3dc87]">ប្រាក់បង់ប្រចាំខែ</span>
+            <span id="hero-ins-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#d4af37]/20 text-[#f3dc87] border border-[#d4af37]/40">មានធានារ៉ាប់រង</span>
+          </div>
+
+          <div class="flex items-baseline gap-2.5 flex-wrap">
+            <div id="hero-monthly-usd" class="font-num text-3xl sm:text-4xl font-extrabold tracking-tight text-[#fde047]">$0.00</div>
+            <div id="hero-monthly-khr" class="font-num text-sm font-bold text-emerald-300">≈ 0 ៛</div>
+          </div>
+
+          <div class="text-[11px] text-gray-300 mt-1 leading-relaxed">
+            ដើម <span id="hero-bd-prin" class="font-num font-bold text-white">$0.00</span> •
+            ការប្រាក់ <span id="hero-bd-int" class="font-num font-bold text-white">$0.00</span> •
+            ធានារ៉ាប់រង <span id="hero-bd-ins" class="font-num font-bold text-[#f3dc87]">$0.00</span>
+          </div>
+
+          <!-- Highlighted Upfront Payment Box (USD + Auto KHR) -->
+          <div class="mt-3 p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/35">
+            <div class="text-[11px] font-bold text-emerald-300 mb-1">💵 ប្រាក់ត្រូវបង់ថ្ងៃទិញ (កក់ + សេវារដ្ឋបាល)</div>
+            <div class="flex items-baseline justify-between gap-2 flex-wrap">
+              <div id="hero-upfront-usd" class="font-num text-xl sm:text-2xl font-extrabold text-white">$8.00</div>
+              <div id="hero-upfront-khr" class="font-num text-lg sm:text-xl font-extrabold text-emerald-300">32,400 ៛</div>
+            </div>
+            <div id="hero-upfront-sub" class="text-[10px] sm:text-[11px] text-gray-300 mt-0.5 font-num">
+              កក់ $0.00 + រដ្ឋបាល $8.00 • 1$ = 4,050 ៛
+            </div>
+          </div>
+
+          <!-- Mini Stats -->
+          <div class="mt-3 pt-3 border-t border-white/15 grid grid-cols-3 gap-2">
+            <div>
+              <div class="text-[10px] text-gray-400">ប្រាក់នៅសល់</div>
+              <div id="hero-financed" class="font-num text-sm font-bold text-[#f3dc87] mt-0.5">$0.00</div>
+            </div>
+            <div class="border-l border-white/15 pl-2.5">
+              <div class="text-[10px] text-gray-400">បង់ផ្តាច់ខែទី ១</div>
+              <div id="hero-payoff1" class="font-num text-sm font-bold text-white mt-0.5">—</div>
+            </div>
+            <div class="border-l border-white/15 pl-2.5">
+              <div class="text-[10px] text-gray-400">រយៈពេល</div>
+              <div id="hero-term" class="font-num text-sm font-bold text-white mt-0.5">8 ខែ</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2B. INTERACTIVE 5-TERM COMPARISON STRIP (3 / 6 / 8 / 9 / 12 ខែ) -->
+      <section class="glass-card rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold opacity-85">📊 ប្រៀបធៀបប្រាក់បង់តាមខែ (ចុចដើម្បីប្តូរ)</span>
+          <span class="text-[10px] opacity-60 font-num">3–12 ខែ</span>
+        </div>
+        <div id="term-compare-grid" class="grid grid-cols-5 gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 2C. MAIN CALCULATOR CARD -->
+      <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4 w-full min-w-0">
+
+        <!-- Price & Down Payment (EMPTY BY DEFAULT, text + decimal inputmode) -->
+        <div class="grid grid-cols-2 gap-3 w-full">
+          <div class="min-w-0">
+            <label for="inp-price" class="block text-xs font-bold mb-1.5">តម្លៃទូរស័ព្ទ ($)</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-3 text-sm font-extrabold text-[#d4af37] pointer-events-none">$</span>
+              <input id="inp-price" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="0.00" class="theme-input font-num pl-7 pr-3 py-3 rounded-xl text-base font-bold placeholder:opacity-45 transition" />
+            </div>
+          </div>
+
+          <div class="min-w-0">
+            <label for="inp-deposit" class="block text-xs font-bold mb-1.5">ប្រាក់កក់ ($)</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-3 text-sm font-bold opacity-60 pointer-events-none">$</span>
+              <input id="inp-deposit" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="0.00" class="theme-input font-num pl-7 pr-3 py-3 rounded-xl text-base font-bold placeholder:opacity-45 transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Down Payment Chips -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-dep-pct="0" class="dep-chip px-2 py-1 rounded-lg text-[11px] font-bold border border-[#d4af37]/30 bg-[#d4af37]/10 hover:bg-[#d4af37]/25 transition cursor-pointer">0%</button>
+          <button type="button" data-dep-pct="10" class="dep-chip px-2 py-1 rounded-lg text-[11px] font-bold border border-[#d4af37]/30 bg-[#d4af37]/10 hover:bg-[#d4af37]/25 transition cursor-pointer">10%</button>
+          <button type="button" data-dep-pct="20" class="dep-chip px-2 py-1 rounded-lg text-[11px] font-bold border border-[#d4af37]/30 bg-[#d4af37]/10 hover:bg-[#d4af37]/25 transition cursor-pointer">20%</button>
+          <button type="button" data-dep-pct="30" class="dep-chip px-2 py-1 rounded-lg text-[11px] font-bold border border-[#d4af37]/30 bg-[#d4af37]/10 hover:bg-[#d4af37]/25 transition cursor-pointer">30%</button>
+          <button type="button" data-dep-pct="50" class="dep-chip px-2 py-1 rounded-lg text-[11px] font-bold border border-[#d4af37]/30 bg-[#d4af37]/10 hover:bg-[#d4af37]/25 transition cursor-pointer">50%</button>
+          <button type="button" data-dep-fixed="50" class="dep-fixed-chip px-2 py-1 rounded-lg text-[11px] font-bold border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 transition cursor-pointer">$50</button>
+          <button type="button" data-dep-fixed="100" class="dep-fixed-chip px-2 py-1 rounded-lg text-[11px] font-bold border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 transition cursor-pointer">$100</button>
+        </div>
+
+        <!-- Quick Discount Negotiation Bar -->
+        <div class="p-3 rounded-xl border border-rose-400/30 bg-rose-500/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-rose-300">🔥 ចរចាបញ្ចុះតម្លៃ (Discount)</span>
+            <button id="btn-clear-discount" type="button" class="text-[10px] text-rose-300/80 hover:text-rose-200 font-bold cursor-pointer">សម្អាត</button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-disc-quick="5" class="disc-quick-btn px-2 py-1 rounded-lg text-[11px] font-num font-bold border border-rose-400/35 bg-rose-500/15 hover:bg-rose-500/30 text-rose-200 transition cursor-pointer">-$5</button>
+            <button type="button" data-disc-quick="10" class="disc-quick-btn px-2 py-1 rounded-lg text-[11px] font-num font-bold border border-rose-400/35 bg-rose-500/15 hover:bg-rose-500/30 text-rose-200 transition cursor-pointer">-$10</button>
+            <button type="button" data-disc-quick="20" class="disc-quick-btn px-2 py-1 rounded-lg text-[11px] font-num font-bold border border-rose-400/35 bg-rose-500/15 hover:bg-rose-500/30 text-rose-200 transition cursor-pointer">-$20</button>
+            <div class="flex items-center gap-1 flex-1 min-w-[110px]">
+              <input id="inp-discount" type="text" inputmode="decimal" value="" placeholder="ចុះថ្លៃ" class="theme-input font-num px-2.5 py-1 rounded-lg text-xs font-bold flex-1" />
+              <button id="btn-disc-type" type="button" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-rose-400/40 bg-rose-500/25 text-rose-200 cursor-pointer shrink-0">$</button>
+            </div>
+          </div>
+          <div id="disc-summary-txt" class="hidden text-[10px] font-num font-bold text-rose-300"></div>
+        </div>
+
+        <!-- 3 Compact Smart Tool Toggle Buttons -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btn-toggle-reverse" type="button" class="py-2 px-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold border border-amber-400/35 bg-amber-500/10 hover:bg-amber-500/20 transition cursor-pointer flex items-center justify-center gap-1">
+            <span>🎯</span>
+            <span class="truncate">តាមលុយ/ខែ</span>
+          </button>
+          <button id="btn-toggle-tradein" type="button" class="py-2 px-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold border border-indigo-400/35 bg-indigo-500/10 hover:bg-indigo-500/20 transition cursor-pointer flex items-center justify-center gap-1">
+            <span>🔄</span>
+            <span class="truncate">បាយដូរ</span>
+          </button>
+          <button id="btn-toggle-change" type="button" class="py-2 px-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold border border-emerald-400/35 bg-emerald-500/10 hover:bg-emerald-500/20 transition cursor-pointer flex items-center justify-center gap-1">
+            <span>💵</span>
+            <span class="truncate">លុយអាប់</span>
+          </button>
+        </div>
+
+        <!-- Inline Reverse Budget Calculator Drawer -->
+        <div id="reverse-panel" class="hidden p-3.5 rounded-xl border border-amber-400/40 bg-amber-950/20 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-300">🎯 គណនាប្រាក់កក់តាមលុយបង់ប្រចាំខែ</span>
+            <button id="btn-close-reverse" type="button" class="text-[11px] opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-300">$</span>
+              <input id="inp-target-monthly" type="text" inputmode="decimal" placeholder="ភ្ញៀវចង់បង់/ខែ (ឧ. 50)" class="theme-input font-num pl-7 pr-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <button id="btn-apply-reverse" type="button" class="accent-btn px-3 py-2 rounded-xl text-[11px] font-extrabold shrink-0 cursor-pointer">✓ ប្រើប្រាក់កក់នេះ</button>
+          </div>
+          <div id="reverse-result-txt" class="text-[11px] font-num text-amber-200">បញ្ចូលតម្លៃទូរស័ព្ទ និងលុយដែលភ្ញៀវចង់បង់ប្រចាំខែ</div>
+        </div>
+
+        <!-- Inline Trade-In Panel -->
+        <div id="tradein-panel" class="hidden p-3.5 rounded-xl border border-indigo-400/40 bg-indigo-950/20 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-300">🔄 បាយដូរទូរស័ព្ទចាស់ (Trade-In)</span>
+            <button id="btn-clear-tradein" type="button" class="text-[10px] text-red-400 font-bold cursor-pointer">លុបចេញ</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="inp-tradein-model" type="text" placeholder="ម៉ូដែលចាស់ (ឧ. 12 Pro)" class="theme-input px-3 py-2 rounded-xl text-xs" />
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-indigo-300">$</span>
+              <input id="inp-tradein-val" type="text" inputmode="decimal" placeholder="តម្លៃកាត់" class="theme-input font-num pl-7 pr-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Mixed USD/KHR Change Calculator Drawer -->
+        <div id="change-calc-drawer" class="hidden p-3.5 rounded-xl border border-emerald-400/40 bg-emerald-950/20 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-300">💵 គិតលុយអាប់ចម្រុះ ($ / ៛)</span>
+            <button id="btn-clear-change" type="button" class="text-[10px] text-red-400 font-bold cursor-pointer">សម្អាត</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="relative">
+              <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-400">$</span>
+              <input id="inp-cash-usd" type="text" inputmode="decimal" placeholder="ភ្ញៀវហុច ($)" class="theme-input font-num pl-6 pr-2 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div class="relative">
+              <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-400">៛</span>
+              <input id="inp-cash-khr" type="text" inputmode="numeric" placeholder="ភ្ញៀវហុច (៛)" class="theme-input font-num pl-6 pr-2 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+          <div class="flex items-center gap-1 flex-wrap">
+            <button type="button" data-add-usd="20" class="cash-quick-btn px-2 py-1 rounded-md text-[10px] font-num font-bold bg-black/25 border border-emerald-400/30 hover:bg-emerald-500/25 cursor-pointer">+$20</button>
+            <button type="button" data-add-usd="50" class="cash-quick-btn px-2 py-1 rounded-md text-[10px] font-num font-bold bg-black/25 border border-emerald-400/30 hover:bg-emerald-500/25 cursor-pointer">+$50</button>
+            <button type="button" data-add-usd="100" class="cash-quick-btn px-2 py-1 rounded-md text-[10px] font-num font-bold bg-black/25 border border-emerald-400/30 hover:bg-emerald-500/25 cursor-pointer">+$100</button>
+            <button type="button" data-add-khr="100000" class="cash-quick-btn px-2 py-1 rounded-md text-[10px] font-num font-bold bg-black/25 border border-emerald-400/30 hover:bg-emerald-500/25 cursor-pointer">+100,000៛</button>
+            <button type="button" data-add-khr="200000" class="cash-quick-btn px-2 py-1 rounded-md text-[10px] font-num font-bold bg-black/25 border border-emerald-400/30 hover:bg-emerald-500/25 cursor-pointer">+200,000៛</button>
+          </div>
+          <div id="change-result-box" class="p-2.5 rounded-xl bg-black/25 border border-emerald-400/25 text-[11px] font-num space-y-1">
+            <div class="opacity-70 text-center">បញ្ចូលប្រាក់ដែលភ្ញៀវហុចឱ្យ ដើម្បីគណនាលុយអាប់</div>
+          </div>
+        </div>
+
+        <!-- Admin Fee Compact Toggle + Live USD/KHR Summary -->
+        <div class="p-3 rounded-xl border border-emerald-400/30 bg-emerald-500/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-bold text-emerald-400">សេវារដ្ឋបាល</span>
+              <div class="relative w-16">
+                <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-400">$</span>
+                <input id="inp-admin-fee" type="text" inputmode="decimal" value="8" class="theme-input font-num pl-5 pr-1.5 py-1 rounded-lg text-xs font-bold" />
+              </div>
+            </div>
+            <button id="btn-admin-toggle" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 items-center rounded-full bg-emerald-500 transition cursor-pointer shrink-0">
+              <span id="admin-toggle-dot" class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition translate-x-6"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-[11px] font-num pt-1 border-t border-emerald-400/20">
+            <span id="box-upfront-formula" class="font-bold">កក់ $0.00 + $8.00 = <span class="text-[#eab308]">$8.00</span></span>
+            <span id="box-upfront-khr" class="font-extrabold text-emerald-400">32,400 ៛</span>
+          </div>
+        </div>
+
+        <!-- Custom Months + Start Date with Quick Chips -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
+            <label for="inp-months" class="block text-xs font-bold mb-1.5">ចំនួនខែបង់រំលស់</label>
+            <input id="inp-months" type="text" inputmode="numeric" value="8" placeholder="8" class="theme-input font-num px-3.5 py-2.5 rounded-xl text-sm font-bold" />
+          </div>
+          <div class="min-w-0">
+            <label for="inp-date" class="block text-xs font-bold mb-1.5">កាលបរិច្ឆេទបង់ដំបូង</label>
+            <input id="inp-date" type="date" class="theme-input font-num px-3 py-2.5 rounded-xl text-xs font-semibold" />
+          </div>
+        </div>
+
+        <!-- Date Quick-Pick Chips -->
+        <div class="flex items-center gap-1.5 flex-wrap -mt-1">
+          <button type="button" data-date-quick="next1" class="date-chip px-2.5 py-1 rounded-lg text-[10px] font-bold border border-current/15 bg-black/15 hover:border-[#d4af37] transition cursor-pointer">📅 ថ្ងៃទី ១ ខែក្រោយ</button>
+          <button type="button" data-date-quick="plus30" class="date-chip px-2.5 py-1 rounded-lg text-[10px] font-bold border border-current/15 bg-black/15 hover:border-[#d4af37] transition cursor-pointer">📅 +៣០ ថ្ងៃ</button>
+          <button type="button" data-date-quick="today" class="date-chip px-2.5 py-1 rounded-lg text-[10px] font-bold border border-current/15 bg-black/15 hover:border-[#d4af37] transition cursor-pointer">📅 ថ្ងៃនេះ</button>
+        </div>
+
+        <!-- Prominent Insurance Segmented Toggle -->
+        <div class="p-3.5 rounded-xl border border-[#d4af37]/30 bg-black/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold">សេវាធានារ៉ាប់រង (Insurance)</div>
+              <div id="ins-monthly-text" class="font-num text-xs font-bold text-[#eab308] mt-0.5">+$0.00 / ខែ</div>
+            </div>
+            <span id="rate-badge" class="font-num text-[10px] font-semibold px-2 py-0.5 rounded-md border border-[#d4af37]/30 bg-[#d4af37]/10">ការ 5.5% • ធានា 1.8%</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/20 border border-current/10">
+            <button id="btn-ins-on" type="button" class="py-2.5 px-3 rounded-lg text-xs font-extrabold transition cursor-pointer accent-btn shadow-sm">
+              ✓ មាន (បើក)
+            </button>
+            <button id="btn-ins-off" type="button" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition cursor-pointer opacity-75 hover:opacity-100">
+              ✕ អត់មាន (បិទ)
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Customer & Device Info (Optional) -->
+        <div class="pt-1 border-t border-current/10">
+          <button id="btn-toggle-cust" type="button" class="w-full py-2 flex items-center justify-between text-xs font-bold cursor-pointer">
+            <span>👤 ព័ត៌មានអតិថិជន & ទូរស័ព្ទ (IMEI / រូបភាព)</span>
+            <span id="cust-arrow" class="transition-transform duration-200">▼</span>
+          </button>
+
+          <div id="cust-panel" class="hidden pt-3 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="inp-customer" class="block text-[11px] opacity-75 mb-1">ឈ្មោះអតិថិជន</label>
+                <input id="inp-customer" type="text" placeholder="ឧ. សុខ ដារ៉ា" class="theme-input px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label for="inp-cust-phone" class="block text-[11px] opacity-75 mb-1">លេខទូរស័ព្ទភ្ញៀវ</label>
+                <input id="inp-cust-phone" type="text" inputmode="tel" placeholder="012 345 678" class="theme-input font-num px-3 py-2 rounded-xl text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="inp-model" class="block text-[11px] opacity-75 mb-1">ម៉ូដែលទូរស័ព្ទ</label>
+                <input id="inp-model" type="text" placeholder="iPhone 16 Pro Max" class="theme-input px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label for="inp-contract" class="block text-[11px] opacity-75 mb-1">លេខកិច្ចព្រមព្រៀង</label>
+                <div class="relative flex items-center">
+                  <input id="inp-contract" type="text" placeholder="SKT-261214-001" class="theme-input font-num pl-3 pr-14 py-2 rounded-xl text-xs font-semibold" />
+                  <button id="btn-auto-contract" type="button" title="បង្កើតលេខកិច្ចព្រមព្រៀងអូតូ" class="absolute right-1.5 px-1.5 py-1 rounded-lg text-[9px] font-extrabold bg-[#d4af37]/25 text-[#eab308] hover:bg-[#d4af37]/40 transition cursor-pointer">⚡ Auto</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- IMEI / Serial with Camera Barcode Scanner -->
+            <div>
+              <label for="inp-imei" class="block text-[11px] opacity-75 mb-1">លេខ IMEI / Serial</label>
+              <div class="flex items-center gap-1.5">
+                <input id="inp-imei" type="text" placeholder="វាយ ឬស្គែនបាកូដ IMEI..." class="theme-input font-num px-3 py-2 rounded-xl text-xs flex-1" />
+                <button id="btn-scan-imei" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border border-[#d4af37]/40 bg-[#d4af37]/15 text-[#eab308] hover:bg-[#d4af37]/25 transition cursor-pointer shrink-0">📷 ស្គែន</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="inp-os" class="block text-[11px] opacity-75 mb-1">ប្រព័ន្ធ (OS)</label>
+                <select id="inp-os" class="theme-input px-3 py-2 rounded-xl text-xs">
+                  <option value="iOS">iOS</option>
+                  <option value="Android">Android</option>
+                </select>
+              </div>
+              <div>
+                <label for="inp-security" class="block text-[11px] opacity-75 mb-1">សុវត្ថិភាព (Security)</label>
+                <select id="inp-security" class="theme-input px-3 py-2 rounded-xl text-xs">
+                  <option value="AppLock">AppLock</option>
+                  <option value="iCloud">iCloud</option>
+                  <option value="Knox">Knox</option>
+                  <option value="គ្មាន">គ្មាន</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="inp-branch" class="block text-[11px] opacity-75 mb-1">សាខាហាង</label>
+              <select id="inp-branch" class="theme-input px-3 py-2 rounded-xl text-xs">
+                <option value="សាខាផ្សារដីហុយ (ផ្លូវ 1986)">សាខាផ្សារដីហុយ (ផ្លូវ 1986)</option>
+                <option value="សាខាចោមចៅ (ផ្លូវវេងស្រេង)">សាខាចោមចៅ (ផ្លូវវេងស្រេង)</option>
+              </select>
+            </div>
+
+            <!-- Real Phone Photo Upload for VIP Card -->
+            <div class="p-2.5 rounded-xl border border-[#d4af37]/30 bg-black/15 flex items-center justify-between gap-2">
+              <label class="flex-1 text-xs font-bold text-[#eab308] cursor-pointer flex items-center gap-1.5">
+                <span>📸 ថត/ដាក់រូបទូរស័ព្ទ (កាត VIP)</span>
+                <input id="file-vip-photo" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="btn-del-vip-photo" type="button" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold bg-red-500/20 text-red-400 cursor-pointer">លុបរូប</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: DUAL CARD SWITCHER + FAST ACTION HUB + EXPORTABLE POSTERS -->
+    <div class="lg:col-span-7 space-y-3.5 w-full min-w-0">
+
+      <!-- 3A. DUAL EXPORTABLE CARD SWITCHER -->
+      <div class="no-print glass-card p-1.5 rounded-2xl grid grid-cols-2 gap-1.5">
+        <button id="btn-tab-full" type="button" class="py-2.5 px-3 rounded-xl text-xs font-extrabold accent-btn shadow-sm transition cursor-pointer">
+          📄 តារាងបង់ប្រាក់ពេញ
+        </button>
+        <button id="btn-tab-vip" type="button" class="py-2.5 px-3 rounded-xl text-xs font-bold opacity-75 hover:opacity-100 transition cursor-pointer">
+          ✨ កាតតម្លៃ VIP (ឆាត)
+        </button>
+      </div>
+
+      <!-- 3B. FAST ACTION HUB -->
+      <div class="no-print space-y-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button id="btn-export-png" type="button" class="accent-btn font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-md hover:brightness-105 transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>📤</span>
+            <span>ផ្ញើរូប / PNG</span>
+          </button>
+          <button id="btn-copy-quote-link" type="button" class="glass-card font-bold text-xs py-2.5 px-2.5 rounded-xl border-[#d4af37]/40 text-[#eab308] hover:border-[#d4af37] transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>🔗</span>
+            <span>លីងតារាង</span>
+          </button>
+          <button id="btn-share-telegram" type="button" class="glass-card font-bold text-xs py-2.5 px-2.5 rounded-xl border-sky-400/35 text-sky-400 hover:border-sky-400 transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>✈️</span>
+            <span>Telegram</span>
+          </button>
+          <button id="btn-download-ics" type="button" class="glass-card font-bold text-xs py-2.5 px-2.5 rounded-xl border-emerald-400/35 text-emerald-400 hover:border-emerald-400 transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>📅</span>
+            <span>រំលឹក (.ics)</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button id="btn-copy-short" type="button" class="glass-card font-bold text-xs py-2 px-2 rounded-xl hover:border-[#d4af37] transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>💬</span>
+            <span>សារខ្លី</span>
+          </button>
+          <button id="btn-copy-full" type="button" class="glass-card font-bold text-xs py-2 px-2 rounded-xl hover:border-[#d4af37] transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>📋</span>
+            <span>សារពេញ</span>
+          </button>
+          <button id="btn-save-history" type="button" class="glass-card font-bold text-xs py-2 px-2 rounded-xl hover:border-[#d4af37] transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>💾</span>
+            <span>រក្សាទុក</span>
+          </button>
+          <button id="btn-print-pdf" type="button" class="glass-card font-bold text-xs py-2 px-2 rounded-xl hover:border-[#d4af37] transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>🖨️</span>
+            <span>PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 1: FULL SCHEDULE POSTER CARD
+      ===================================================================== -->
+      <article id="poster-full" data-frame="kbach-royal" class="export-poster rounded-2xl w-full">
+        <div class="poster-bg-img"></div>
+        <div class="poster-bg-overlay"></div>
+
+        <!-- Inline SVG Khmer Corner Filigree -->
+        <div class="kbach-corners-group">
+          <svg class="kbach-corner kbach-tl" viewBox="0 0 64 64" fill="none"><path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M11 48V18C11 14 14 11 18 11H48" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M16 16C20 12 27 12 29 17C31 22 25 27 20 25C16 23 18 18 22 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>
+          <svg class="kbach-corner kbach-tr" viewBox="0 0 64 64" fill="none"><path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M11 48V18C11 14 14 11 18 11H48" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M16 16C20 12 27 12 29 17C31 22 25 27 20 25C16 23 18 18 22 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>
+          <svg class="kbach-corner kbach-bl" viewBox="0 0 64 64" fill="none"><path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M11 48V18C11 14 14 11 18 11H48" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M16 16C20 12 27 12 29 17C31 22 25 27 20 25C16 23 18 18 22 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>
+          <svg class="kbach-corner kbach-br" viewBox="0 0 64 64" fill="none"><path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M11 48V18C11 14 14 11 18 11H48" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M16 16C20 12 27 12 29 17C31 22 25 27 20 25C16 23 18 18 22 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>
+        </div>
+
+        <!-- Draggable Sticker Layer -->
+        <div id="sticker-layer-full" class="sticker-layer"></div>
+
+        <div class="poster-content-wrap">
+          <!-- Header Banner -->
+          <div class="poster-header-banner text-white px-5 py-5 border-b-2 border-[#d4af37]">
+            <div class="lotus-crown flex items-center justify-center gap-2 mb-3 opacity-90">
+              <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#f3dc87]"></div>
+              <span class="text-[#f3dc87] text-xs tracking-widest">❖ ✦ ❖</span>
+              <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#f3dc87]"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-16 h-16 rounded-full border-2 border-[#f3dc87] bg-[#14171f] overflow-hidden flex items-center justify-center shrink-0 shadow-lg">
+                  <img class="sync-logo-img w-full h-full object-cover hidden" alt="Logo" />
+                  <svg class="sync-logo-svg w-14 h-14" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="37" stroke="#d4af37" stroke-width="2" fill="#141822"/>
+                    <path d="M44.5 14C42 14.2 39.2 16 37.8 18.5C36.5 20.8 35.8 23.8 36.4 26.4C39.2 26.5 42 24.8 43.4 22.3C44.8 19.9 45.3 16.8 44.5 14Z" fill="#d4af37"/>
+                    <path d="M53.5 29C51 25.8 47.2 24.2 43.6 24.2C40.4 24.2 38.6 25.8 36.4 25.8C34.1 25.8 32 24.3 29.1 24.3C25.5 24.3 21.6 26.6 19.7 30.4C15.8 37.7 18.7 48.6 22.5 54.2C24.4 57 26.6 60 29.5 59.9C32.3 59.8 33.4 58.1 36.6 58.1C39.8 58.1 40.8 59.9 43.7 59.8C46.7 59.7 48.6 57.1 50.5 54.3C52.6 51.2 53.5 48.2 53.6 48C53.5 47.9 47.7 45.6 47.6 39C47.5 33.4 52.2 30.8 52.4 30.6C49.8 26.9 53.5 29 53.5 29Z" stroke="#d4af37" stroke-width="2.4" fill="none"/>
+                    <text x="40" y="45" text-anchor="middle" fill="#fff0a8" font-family="'Kantumruy Pro', sans-serif" font-size="9" font-weight="700">ស៊ឹម សុគន្ធា</text>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h2 class="sync-shop-title font-moul text-sm sm:text-base text-[#f3dc87] leading-relaxed">លក់ទូរស័ព្ទដៃទំនើប ស៊ឹម សុគន្ធា</h2>
+                  <p class="sync-slogan text-[11px] text-[#fde68a] font-medium">គុណភាព សេវាកម្ម ទំនុកចិត្តខ្ពស់</p>
+                  <p id="rcp-branch-top" class="text-[11px] text-gray-300 mt-0.5">សាខាផ្សារដីហុយ (ផ្លូវ 1986)</p>
+                  <p class="text-[11px] text-gray-200 mt-0.5">
+                    <span class="text-[#f3dc87] font-semibold">ទំនាក់ទំនង:</span>
+                    <span class="sync-phones font-num font-bold">070 500 688 / 016 300 688</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Bank & QR -->
+              <div class="flex items-center gap-2.5 bg-white/10 border border-[#f3dc87]/35 rounded-xl p-2.5 shrink-0 self-start sm:self-center">
+                <div class="text-right">
+                  <div class="sync-bank-name text-[10px] font-extrabold uppercase tracking-wider text-[#f3dc87]">ABA BANK</div>
+                  <div class="sync-acc-num font-num text-xs font-extrabold text-white mt-0.5">000 732 503</div>
+                  <div class="sync-acc-name font-num text-[10px] text-gray-200 truncate max-w-[125px]">SIM SOKUNTHEA</div>
+                </div>
+                <div class="w-14 h-14 rounded-lg bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden shadow">
+                  <img class="sync-qr-img w-full h-full object-contain hidden" alt="QR" />
+                  <div class="sync-qr-ph w-full h-full border border-dashed border-gray-300 rounded flex flex-col items-center justify-center text-[8px] text-gray-500 font-num font-bold">
+                    <span>QR</span><span>PAY</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Financial Summary -->
+          <div class="p-4 sm:p-5 space-y-2.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="bg-white/90 rounded-xl p-2.5 border border-[#d4af37]/25 shadow-sm">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] text-gray-500 font-semibold">តម្លៃទូរស័ព្ទ</span>
+                  <span id="rcp-disc-badge" class="hidden text-[9px] font-num font-extrabold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">-0$</span>
+                </div>
+                <div class="flex items-baseline gap-1.5 flex-wrap mt-0.5">
+                  <span id="rcp-price-orig" class="hidden font-num text-[11px] line-through text-gray-400">$0.00</span>
+                  <span id="rcp-price" class="font-num text-sm sm:text-base font-extrabold">$0.00</span>
+                </div>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2.5 border border-[#d4af37]/25 shadow-sm">
+                <div class="text-[10px] text-gray-500 font-semibold">ប្រាក់កក់</div>
+                <div id="rcp-deposit" class="font-num text-sm sm:text-base font-extrabold mt-0.5">$0.00</div>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2.5 border border-[#d4af37]/25 shadow-sm">
+                <div class="text-[10px] text-gray-500 font-semibold">សេវារដ្ឋបាល</div>
+                <div id="rcp-admin-fee" class="font-num text-sm sm:text-base font-extrabold mt-0.5">$8.00</div>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2.5 border border-[#d4af37]/25 shadow-sm">
+                <div class="text-[10px] text-gray-500 font-semibold">ប្រាក់នៅសល់</div>
+                <div id="rcp-financed" class="font-num text-sm sm:text-base font-extrabold mt-0.5">$0.00</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-xl p-3 bg-emerald-900 text-white border border-emerald-500/60 shadow-md">
+                <div class="text-[10px] font-bold text-emerald-200">ប្រាក់ត្រូវបង់ថ្ងៃទិញ (កក់ + រដ្ឋបាល)</div>
+                <div class="flex items-baseline justify-between gap-2 mt-1">
+                  <div id="rcp-upfront-usd" class="font-num text-lg font-extrabold text-white">$8.00</div>
+                  <div id="rcp-upfront-khr" class="font-num text-sm font-extrabold text-emerald-300">32,400 ៛</div>
+                </div>
+              </div>
+
+              <div class="poster-header-banner rounded-xl p-3 text-white border border-[#d4af37] shadow-md">
+                <div class="text-[10px] font-bold text-[#f3dc87]">ប្រាក់បង់ប្រចាំខែ</div>
+                <div class="flex items-baseline justify-between gap-2 mt-1">
+                  <div id="rcp-monthly-usd" class="font-num text-lg font-extrabold text-[#fde047]">$0.00</div>
+                  <div id="rcp-monthly-khr" class="font-num text-sm font-extrabold text-gray-200">0 ៛</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Info Bar -->
+          <div class="mx-4 sm:mx-5 px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#d4af37]/25 grid grid-cols-2 sm:grid-cols-3 gap-y-1.5 gap-x-3 text-[11px]">
+            <div class="truncate"><span class="text-gray-500">អតិថិជន:</span> <span id="rcp-customer" class="font-bold">—</span></div>
+            <div class="truncate"><span class="text-gray-500">ម៉ូដែល:</span> <span id="rcp-model" class="font-bold">—</span></div>
+            <div class="truncate"><span class="text-gray-500">ធានារ៉ាប់រង:</span> <span id="rcp-insurance" class="font-bold text-emerald-600">មាន</span></div>
+            <div class="truncate"><span class="text-gray-500">សុវត្ថិភាព:</span> <span id="rcp-security" class="font-bold">AppLock (iOS)</span></div>
+            <div class="truncate"><span class="text-gray-500">កិច្ចព្រមព្រៀង:</span> <span id="rcp-contract" class="font-num font-bold">—</span></div>
+            <div class="truncate"><span class="text-gray-500">អត្រាប្តូរប្រាក់:</span> <span class="sync-rate font-num font-bold">1$ = 4,050 ៛</span></div>
+            <div id="rcp-imei-wrap" class="hidden col-span-2 sm:col-span-3 truncate pt-1 border-t border-gray-200"><span class="text-gray-500">IMEI / Serial:</span> <span id="rcp-imei" class="font-num font-bold">—</span></div>
+          </div>
+
+          <!-- Payment Schedule Table -->
+          <div class="p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold">តារាងបង់ប្រាក់ប្រចាំខែ</h3>
+              <span id="rcp-term-badge" class="font-num text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 text-[#9a6f0c] border border-[#d4af37]/35">8 ខែ</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-[#d4af37]/35 bg-white/95 shadow-sm">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="poster-header-banner text-[#f3dc87] text-[11px] sm:text-xs">
+                    <th class="py-2.5 px-2.5 sm:px-3.5 font-bold text-center whitespace-nowrap">ខែទី</th>
+                    <th class="py-2.5 px-2.5 sm:px-3.5 font-bold whitespace-nowrap">កាលបរិច្ឆេទបង់ប្រាក់</th>
+                    <th class="py-2.5 px-2.5 sm:px-3.5 font-bold text-right whitespace-nowrap">ប្រាក់បង់ប្រចាំខែ</th>
+                    <th class="py-2.5 px-2.5 sm:px-3.5 font-bold text-right whitespace-nowrap">ប្រាក់បង់ផ្តាច់</th>
+                  </tr>
+                </thead>
+                <tbody id="rcp-tbody" class="text-xs divide-y divide-gray-200/80"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[#d4af37]/25 flex flex-wrap items-center justify-between gap-2 text-[10px] opacity-75">
+              <span>🌸 សូមអរគុណដែលបានគាំទ្រហាងទូរស័ព្ទ ស៊ឹម សុគន្ធា</span>
+              <span id="rcp-auto-timestamp" class="font-num font-semibold">បង្កើតនៅ: —</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           TAB 2: VIP QUICK CHAT CARD (COMPACT LUXURY SHOWCASE)
+      ===================================================================== -->
+      <article id="poster-vip" data-frame="kbach-royal" class="export-poster hidden rounded-2xl w-full max-w-md mx-auto">
+        <div class="poster-bg-img"></div>
+        <div class="poster-bg-overlay"></div>
+
+        <div class="kbach-corners-group">
+          <svg class="kbach-corner kbach-tl" viewBox="0 0 64 64" fill="none"><path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>
+          <svg class="kbach-corner kbach-tr" viewBox="0 0 64 64" fill="none"><path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>
+          <svg class="kbach-corner kbach-bl" viewBox="0 0 64 64" fill="none"><path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>
+          <svg class="kbach-corner kbach-br" viewBox="0 0 64 64" fill="none"><path d="M4 58V14C4 8.5 8.5 4 14 4H58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>
+        </div>
+
+        <div id="sticker-layer-vip" class="sticker-layer"></div>
+
+        <div class="poster-content-wrap">
+          <!-- VIP Top Header -->
+          <div class="poster-header-banner text-white px-5 py-5 text-center border-b-2 border-[#d4af37]">
+            <div class="w-16 h-16 mx-auto rounded-full border-2 border-[#f3dc87] bg-[#14171f] overflow-hidden flex items-center justify-center shadow-lg mb-2.5">
+              <img class="sync-logo-img w-full h-full object-cover hidden" alt="Logo" />
+              <svg class="sync-logo-svg w-14 h-14" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="37" stroke="#d4af37" stroke-width="2" fill="#141822"/>
+                <text x="40" y="45" text-anchor="middle" fill="#fff0a8" font-family="'Kantumruy Pro', sans-serif" font-size="9" font-weight="700">ស៊ឹម សុគន្ធា</text>
+              </svg>
+            </div>
+            <h2 class="sync-shop-title font-moul text-sm text-[#f3dc87]">លក់ទូរស័ព្ទដៃទំនើប ស៊ឹម សុគន្ធា</h2>
+            <p class="sync-slogan text-[11px] text-[#fde68a] mt-0.5">គុណភាព សេវាកម្ម ទំនុកចិត្តខ្ពស់</p>
+            <div class="inline-block mt-2.5 px-3 py-1 rounded-full bg-[#d4af37]/20 border border-[#f3dc87]/50 text-[#fde047] text-xs font-extrabold">
+              ✨ តម្លៃបង់រំលស់ពិសេស VIP
+            </div>
+          </div>
+
+          <!-- VIP Body -->
+          <div class="p-5 space-y-3.5">
+            <!-- Optional Real Phone Photo Preview -->
+            <div id="vip-photo-wrap" class="hidden rounded-2xl overflow-hidden border-2 border-[#d4af37]/40 bg-white/90 shadow-sm">
+              <img id="vip-photo-img" class="w-full h-44 object-contain bg-black/5" alt="Device Photo" />
+            </div>
+
+            <div class="text-center bg-white/90 rounded-2xl p-3.5 border border-[#d4af37]/30 shadow-sm">
+              <div id="vip-model" class="text-base font-extrabold">ទូរស័ព្ទដៃទំនើប</div>
+              <div class="flex items-center justify-center gap-2 mt-1 flex-wrap">
+                <span class="text-xs text-gray-500">តម្លៃ:</span>
+                <span id="vip-price-orig" class="hidden font-num text-xs line-through text-gray-400">$0.00</span>
+                <span id="vip-price" class="font-num text-base font-extrabold text-[#9a6f0c]">$0.00</span>
+                <span id="vip-disc-badge" class="hidden text-[10px] font-num font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">-$0</span>
+              </div>
+            </div>
+
+            <!-- Upfront Cash Highlight -->
+            <div class="rounded-2xl p-3.5 bg-emerald-900 text-white border border-emerald-500/60 shadow-md text-center">
+              <div class="text-[11px] font-bold text-emerald-200">💵 ប្រាក់ត្រូវបង់ថ្ងៃទិញ (កក់ + រដ្ឋបាល)</div>
+              <div class="flex items-baseline justify-center gap-3 mt-1">
+                <span id="vip-upfront-usd" class="font-num text-2xl font-extrabold text-white">$8.00</span>
+                <span id="vip-upfront-khr" class="font-num text-base font-extrabold text-emerald-300">32,400 ៛</span>
+              </div>
+            </div>
+
+            <!-- 6 / 8 / 12 Month Comparison Cards -->
+            <div>
+              <div class="text-[11px] font-bold text-center opacity-75 mb-2">ជម្រើសបង់ប្រចាំខែ (ប្រាក់នៅសល់: <span id="vip-financed" class="font-num font-extrabold">$0.00</span>)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="bg-white/95 rounded-xl p-2.5 border border-[#d4af37]/35 text-center shadow-sm">
+                  <div class="text-[10px] font-bold text-gray-500">6 ខែ</div>
+                  <div id="vip-m6" class="font-num text-sm font-extrabold text-[#14171f] mt-0.5">$0.00</div>
+                  <div id="vip-m6-khr" class="font-num text-[9px] text-emerald-700 font-bold">0 ៛</div>
+                </div>
+                <div class="poster-header-banner text-white rounded-xl p-2.5 border-2 border-[#d4af37] text-center shadow-md">
+                  <div class="text-[10px] font-bold text-[#f3dc87]">8 ខែ ★</div>
+                  <div id="vip-m8" class="font-num text-sm font-extrabold text-[#fde047] mt-0.5">$0.00</div>
+                  <div id="vip-m8-khr" class="font-num text-[9px] text-emerald-300 font-bold">0 ៛</div>
+                </div>
+                <div class="bg-white/95 rounded-xl p-2.5 border border-[#d4af37]/35 text-center shadow-sm">
+                  <div class="text-[10px] font-bold text-gray-500">12 ខែ</div>
+                  <div id="vip-m12" class="font-num text-sm font-extrabold text-[#14171f] mt-0.5">$0.00</div>
+                  <div id="vip-m12-khr" class="font-num text-[9px] text-emerald-700 font-bold">0 ៛</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIP Footer Contact + ABA QR -->
+            <div class="flex items-center justify-between gap-3 bg-white/90 rounded-2xl p-3 border border-[#d4af37]/30">
+              <div class="text-[11px] space-y-0.5 min-w-0">
+                <div class="font-extrabold text-[#9a6f0c]">📞 <span class="sync-phones font-num">070 500 688 / 016 300 688</span></div>
+                <div class="text-[10px] text-gray-600 truncate"><span class="sync-bank-name font-bold">ABA</span>: <span class="sync-acc-num font-num font-bold">000 732 503</span></div>
+                <div class="text-[10px] text-gray-500 truncate sync-acc-name">SIM SOKUNTHEA</div>
+              </div>
+              <div class="w-12 h-12 rounded-lg bg-white p-1 border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden">
+                <img class="sync-qr-img w-full h-full object-contain hidden" alt="QR" />
+                <div class="sync-qr-ph text-[8px] font-bold text-gray-400">QR</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       MOBILE STICKY BOTTOM DOCK
+  ===================================================================== -->
+  <nav class="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 glass-card border-x-0 border-b-0 px-3 py-2 flex items-center justify-between gap-2">
+    <div class="min-w-0">
+      <div class="text-[10px] opacity-75">បង់/ខែ • <span id="mob-upfront" class="text-emerald-400 font-num font-bold">បង់ដំបូង $8</span></div>
+      <div id="mob-monthly" class="font-num text-base font-extrabold text-[#fde047] leading-tight">$0.00</div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="mob-btn-png" type="button" class="accent-btn px-2.5 py-2 rounded-xl text-xs font-extrabold shadow cursor-pointer">📤 PNG</button>
+      <button id="mob-btn-link" type="button" title="ចម្លងលីងតារាង" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-[#d4af37]/35 bg-black/20 text-[#eab308] cursor-pointer">🔗</button>
+      <button id="mob-btn-copy" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-current/15 bg-black/20 cursor-pointer">💬</button>
+      <button id="mob-btn-new" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-current/15 bg-black/20 cursor-pointer">✨</button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       IMEI CAMERA SCANNER MODAL
+  ===================================================================== -->
+  <div id="scanner-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl w-full max-w-sm p-4 space-y-3 text-center">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold text-[#eab308]">📷 ស្គែនបាកូដ IMEI / Serial</span>
+        <button id="btn-close-scanner" type="button" class="w-7 h-7 rounded-full bg-black/30 text-xs cursor-pointer">✕</button>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden bg-black aspect-[4/3] border border-[#d4af37]/40">
+        <video id="scanner-video" class="w-full h-full object-cover" playsinline muted></video>
+        <div class="absolute inset-x-6 top-1/2 -translate-y-1/2 h-14 border-2 border-[#eab308] rounded-xl pointer-events-none"></div>
+      </div>
+      <div class="text-[11px] opacity-75">ដាក់បាកូដ IMEI លើប្រអប់ទូរស័ព្ទចូលក្នុងប្រអប់ពណ៌មាស</div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HISTORY DRAWER
+  ===================================================================== -->
+  <div id="history-drawer" class="no-print fixed inset-0 z-50 hidden justify-end bg-black/60 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-md h-full flex flex-col border-y-0 border-r-0 rounded-none sm:rounded-l-3xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-current/10 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold">🗂️ ប្រវត្តិគណនា</h3>
+          <p class="text-[11px] opacity-70">ចុចដើម្បីបើកមើល ឬគណនាបន្ត</p>
+        </div>
+        <button id="btn-close-history" type="button" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-sm cursor-pointer">✕</button>
+      </div>
+      <div id="history-list" class="p-4 space-y-2.5 overflow-y-auto flex-1 thin-scroll"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SETTINGS MODAL (5 CLEAN TABS — UNLOCKED, LOCKED CREATOR INFO)
+  ===================================================================== -->
+  <div id="settings-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
+    <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-current/10 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold">⚙️ ការកំណត់ប្រព័ន្ធ</h3>
+          <p class="text-[10px] opacity-70">កែប្រែព័ត៌មានហាង ឡូហ្គោ ស្ទីល រូបមន្ត និង GitHub Cloud Sync ដោយសេរី</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-sm cursor-pointer">✕</button>
+      </div>
+
+      <!-- 5 Tabs -->
+      <div class="px-4 pt-3 grid grid-cols-5 gap-1 shrink-0">
+        <button type="button" data-set-tab="shop" class="set-tab-btn py-2 px-1 rounded-xl text-[9px] sm:text-xs font-bold accent-btn cursor-pointer">🏪 ហាង</button>
+        <button type="button" data-set-tab="style" class="set-tab-btn py-2 px-1 rounded-xl text-[9px] sm:text-xs font-bold bg-black/15 cursor-pointer">🎨 ស្ទីល</button>
+        <button type="button" data-set-tab="formula" class="set-tab-btn py-2 px-1 rounded-xl text-[9px] sm:text-xs font-bold bg-black/15 cursor-pointer">⚙️ រូបមន្ត</button>
+        <button type="button" data-set-tab="github" class="set-tab-btn py-2 px-1 rounded-xl text-[9px] sm:text-xs font-bold bg-black/15 cursor-pointer">☁️ GitHub</button>
+        <button type="button" data-set-tab="info" class="set-tab-btn py-2 px-1 rounded-xl text-[9px] sm:text-xs font-bold bg-black/15 cursor-pointer">ℹ️ ព័ត៌មាន</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 thin-scroll">
+
+        <!-- TAB 1: SHOP & QR -->
+        <div id="tab-shop" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl border border-current/15 bg-black/15 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold">ឡូហ្គោហាង</span>
+                <button id="btn-del-logo" type="button" class="hidden text-[11px] text-red-400 font-bold cursor-pointer">លុប</button>
+              </div>
+              <input id="file-logo" type="file" accept="image/*" class="block w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#d4af37]/25 file:text-[#eab308] cursor-pointer" />
+            </div>
+
+            <div class="p-3 rounded-xl border border-current/15 bg-black/15 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold">QR ធនាគារ (ABA)</span>
+                <button id="btn-del-qr" type="button" class="hidden text-[11px] text-red-400 font-bold cursor-pointer">លុប</button>
+              </div>
+              <input id="file-qr" type="file" accept="image/*" class="block w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#d4af37]/25 file:text-[#eab308] cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="set-shop-name" class="block text-[11px] opacity-75 mb-1">ឈ្មោះហាង</label>
+              <input id="set-shop-name" type="text" class="theme-input px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label for="set-slogan" class="block text-[11px] opacity-75 mb-1">ពាក្យស្លោក</label>
+              <input id="set-slogan" type="text" class="theme-input px-3 py-2 rounded-xl text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label for="set-phones" class="block text-[11px] opacity-75 mb-1">លេខទូរស័ព្ទទំនាក់ទំនង</label>
+            <input id="set-phones" type="text" class="theme-input font-num px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="set-bank" class="block text-[11px] opacity-75 mb-1">ធនាគារ</label>
+              <input id="set-bank" type="text" class="theme-input px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label for="set-acc-num" class="block text-[11px] opacity-75 mb-1">លេខគណនី</label>
+              <input id="set-acc-num" type="text" class="theme-input font-num px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label for="set-acc-name" class="block text-[11px] opacity-75 mb-1">ឈ្មោះគណនី</label>
+              <input id="set-acc-name" type="text" class="theme-input px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 8 THEMES, 5 KHMER FRAMES, CUSTOM BG & 12 STICKERS -->
+        <div id="tab-style" class="hidden space-y-5">
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[#eab308]">១. រចនាបទប្រណីត ៨ ម៉ូដ</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" data-pick-theme="obsidian-gold" class="theme-pick-btn p-2 rounded-xl border text-left cursor-pointer bg-[#0e121c] text-white border-[#d4af37]/50">
+                <div class="h-5 rounded-md mb-1" style="background:linear-gradient(135deg,#07090e,#d4af37);"></div>
+                <div class="text-[10px] font-bold truncate">មាសរាជវាំងងងឹត</div>
+              </button>
+              <button type="button" data-pick-theme="apple-titanium" class="theme-pick-btn p-2 rounded-xl border text-left cursor-pointer bg-[#161b26] text-white border-slate-400/40">
+                <div class="h-5 rounded-md mb-1" style="background:linear-gradient(135deg,#131722,#94a3b8,#6366f1);"></div>
+                <div class="text-[10px] font-bold truncate">ទីតានីញ៉ូមស៊ីវិល័យ</div>
+              </button>
+              <button type="button" data-pick-theme="pearl-ivory" class="theme-pick-btn p-2 rounded-xl border text-left cursor-pointer bg-[#faf6ee] text-[#1c1811] border-[#b8860b]/40">
+                <div class="h-5 rounded-md mb-1" style="background:linear-gradient(135deg,#ffffff,#f3d981,#b8860b);"></div>
+                <div class="text-[10px] font-bold truncate">គុជខ្យងប្រណីត</div>
+              </button>
+              <button type="button" data-pick-theme="royal-emerald" class="theme-pick-btn p-2 rounded-xl border text-left cursor-pointer bg-[#06281e] text-white border-emerald-400/40">
+                <div class="h-5 rounded-md mb-1" style="background:linear-gradient(135deg,#031510,#10b981,#d4af37);"></div>
+                <div class="text-[10px] font-bold truncate">មរកតរាជវាំង</div>
+              </button>
+              <button type="button" data-pick-theme="midnight-sapphire" class="theme-pick-btn p-2 rounded-xl border text-left cursor-pointer bg-[#0a1931] text-white border-sky-400/40">
+                <div class="h-5 rounded-md mb-1" style="background:linear-gradient(135deg,#040b18,#0ea5e9,#f59e0b);"></div>
+                <div class="text-[10px] font-bold truncate">ខៀវហិរញ្ញវត្ថុ</div>
+              </button>
+              <button type="button" data-pick-theme="angkor-violet" class="theme-pick-btn p-2 rounded-xl border text-left cursor-pointer bg-[#240e3d] text-white border-fuchsia-400/40">
+                <div class="h-5 rounded-md mb-1" style="background:linear-gradient(135deg,#12071f,#c026d3,#f472b6);"></div>
+                <div class="text-[10px] font-bold truncate">ស្វាយអង្គរទំនើប</div>
+              </button>
+              <button type="button" data-pick-theme="rose-boutique" class="theme-pick-btn p-2 rounded-xl border text-left cursor-pointer bg-[#fff0f6] text-[#3b1327] border-pink-400/40">
+                <div class="h-5 rounded-md mb-1" style="background:linear-gradient(135deg,#fce7f3,#ec4899,#f59e0b);"></div>
+                <div class="text-[10px] font-bold truncate">ផ្កាឈូកកែវប្រណីត</div>
+              </button>
+              <button type="button" data-pick-theme="cyber-carbon" class="theme-pick-btn p-2 rounded-xl border text-left cursor-pointer bg-[#111216] text-white border-amber-400/40">
+                <div class="h-5 rounded-md mb-1" style="background:linear-gradient(135deg,#050507,#27272a,#eab308);"></div>
+                <div class="text-[10px] font-bold truncate">កាបូនទំនើប</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[#eab308]">២. ស៊ុមក្បាច់ខ្មែរ (5 ម៉ូដ)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" data-pick-frame="kbach-royal" class="frame-pick-btn py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer">🏛️ ក្បាច់ភ្ញីទេសមាស</button>
+              <button type="button" data-pick-frame="double-gold" class="frame-pick-btn py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer">👑 ស៊ុមរាជវាំងពីរជាន់</button>
+              <button type="button" data-pick-frame="apple-minimal" class="frame-pick-btn py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer">✨ ស៊ុមទំនើបស្តើង</button>
+              <button type="button" data-pick-frame="diamond-luxe" class="frame-pick-btn py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer">💎 ស៊ុមពេជ្រមាស</button>
+              <button type="button" data-pick-frame="none" class="frame-pick-btn py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer">⬜ គ្មានស៊ុម</button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 p-3.5 rounded-xl border border-[#d4af37]/30 bg-black/15">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#eab308]">៣. រូបភាពផ្ទៃខាងក្រោយតារាង</span>
+              <button id="btn-remove-bg-img" type="button" class="hidden text-[11px] font-bold text-red-400 cursor-pointer">លុបរូបភាព</button>
+            </div>
+            <label class="block w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-[#d4af37]/45 text-center text-xs font-bold cursor-pointer hover:bg-[#d4af37]/10">
+              📷 ជ្រើសរូបភាពដាក់ផ្ទៃខាងក្រោយ
+              <input id="file-bg-image" type="file" accept="image/*" class="hidden" />
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-[10px] mb-1"><span>ព្រិល (Blur)</span><span id="lbl-bg-blur" class="font-num font-bold">4px</span></div>
+                <input id="rng-bg-blur" type="range" min="0" max="20" value="4" class="w-full accent-[#d4af37]" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] mb-1"><span>ភាពស្រាល (Overlay)</span><span id="lbl-bg-dim" class="font-num font-bold">78%</span></div>
+                <input id="rng-bg-dim" type="range" min="20" max="90" value="78" class="w-full accent-[#d4af37]" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 p-3.5 rounded-xl border border-pink-400/30 bg-black/15">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <span class="text-xs font-bold text-pink-400">៤. Sticker ស្អាតៗ (12 ម៉ូដ)</span>
+                <span id="sticker-count-badge" class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-black/20 font-num">0</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-[#d4af37]/40 bg-[#d4af37]/15 cursor-pointer">
+                  ➕ រូបខ្លួនឯង
+                  <input id="file-custom-sticker" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="btn-clear-stickers" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-red-400/30 bg-red-500/15 text-red-400 cursor-pointer">លុបទាំងអស់</button>
+              </div>
+            </div>
+            <div id="sticker-picker-grid" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: FORMULA & BANK RATE -->
+        <div id="tab-formula" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="set-int-rate" class="block text-[11px] opacity-75 mb-1">អត្រាការប្រាក់ (%/ខែ)</label>
+              <input id="set-int-rate" type="text" inputmode="decimal" class="theme-input font-num px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label for="set-ins-rate" class="block text-[11px] opacity-75 mb-1">អត្រាធានារ៉ាប់រង (%/ខែ)</label>
+              <input id="set-ins-rate" type="text" inputmode="decimal" class="theme-input font-num px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label for="set-min-int" class="block text-[11px] opacity-75 mb-1">ខែការប្រាក់អប្បបរមា</label>
+              <input id="set-min-int" type="text" inputmode="numeric" class="theme-input font-num px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label for="set-default-admin" class="block text-[11px] opacity-75 mb-1">សេវារដ្ឋបាលលំនាំដើម ($)</label>
+              <input id="set-default-admin" type="text" inputmode="decimal" class="theme-input font-num px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+
+          <!-- Exchange Rate Mode -->
+          <div class="p-3 rounded-xl border border-emerald-400/30 bg-emerald-500/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400">🏦 អត្រាប្តូរប្រាក់ (USD → KHR)</span>
+              <button id="btn-set-refresh-rate" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 cursor-pointer">🔄 ទាញថ្មី</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/20">
+              <button id="btn-rate-auto" type="button" class="py-1.5 rounded-lg text-xs font-extrabold accent-btn cursor-pointer">អូតូធនាគារ</button>
+              <button id="btn-rate-manual" type="button" class="py-1.5 rounded-lg text-xs font-semibold opacity-75 cursor-pointer">កំណត់ដោយដៃ</button>
+            </div>
+            <div id="manual-rate-box" class="hidden flex items-center gap-2">
+              <input id="set-khr-rate" type="text" inputmode="numeric" class="theme-input font-num px-3 py-1.5 rounded-xl text-xs font-bold flex-1" placeholder="4050" />
+              <button type="button" data-khr-preset="4000" class="khr-chip px-2 py-1.5 rounded-lg text-[10px] font-bold border border-current/15 cursor-pointer">4,000</button>
+              <button type="button" data-khr-preset="4050" class="khr-chip px-2 py-1.5 rounded-lg text-[10px] font-bold border border-current/15 cursor-pointer">4,050</button>
+              <button type="button" data-khr-preset="4100" class="khr-chip px-2 py-1.5 rounded-lg text-[10px] font-bold border border-current/15 cursor-pointer">4,100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: GITHUB CLOUD SYNC, TELEGRAM BOT & STANDALONE EXPORT -->
+        <div id="tab-github" class="hidden space-y-4">
+          <!-- GitHub Cloud Sync -->
+          <div class="p-3.5 rounded-xl border border-indigo-400/35 bg-indigo-500/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-indigo-300">☁️ GitHub Cloud Sync (config.json)</span>
+              <span id="gh-sync-status" class="text-[10px] opacity-75">រួចរាល់</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2">
+                <label for="set-gh-repo" class="block text-[10px] opacity-75 mb-1">Repository (owner/repo)</label>
+                <input id="set-gh-repo" type="text" placeholder="username/sim-sokunthea" class="theme-input font-num px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label for="set-gh-branch" class="block text-[10px] opacity-75 mb-1">Branch</label>
+                <input id="set-gh-branch" type="text" value="main" placeholder="main" class="theme-input font-num px-3 py-2 rounded-xl text-xs" />
+              </div>
+            </div>
+            <div>
+              <label for="set-gh-token" class="block text-[10px] opacity-75 mb-1">GitHub Personal Access Token (សម្រាប់ Push)</label>
+              <input id="set-gh-token" type="password" placeholder="ghp_xxxxxxxxxxxx" class="theme-input font-num px-3 py-2 rounded-xl text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="btn-gh-push" type="button" class="accent-btn py-2 px-3 rounded-xl text-[11px] font-extrabold shadow cursor-pointer">☁️ Push ការកំណត់ទៅ GitHub</button>
+              <button id="btn-gh-pull" type="button" class="py-2 px-3 rounded-xl text-[11px] font-bold border border-indigo-400/40 bg-indigo-500/20 text-indigo-200 cursor-pointer">⬇️ ទាញពី GitHub</button>
+            </div>
+          </div>
+
+          <!-- Shop Telegram Bot Auto-Log -->
+          <div class="p-3.5 rounded-xl border border-sky-400/35 bg-sky-500/10 space-y-2.5">
+            <div class="text-xs font-extrabold text-sky-300">✈️ Telegram Bot ហាង (ផ្ញើរបាយការណ៍លក់អូតូ)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label for="set-tg-token" class="block text-[10px] opacity-75 mb-1">Bot Token</label>
+                <input id="set-tg-token" type="password" placeholder="123456:ABC-DEF..." class="theme-input font-num px-3 py-2 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label for="set-tg-chatid" class="block text-[10px] opacity-75 mb-1">Group / Chat ID</label>
+                <input id="set-tg-chatid" type="text" placeholder="-100xxxxxxxxxx" class="theme-input font-num px-3 py-2 rounded-xl text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Baked-In Standalone Export & JSON Backup -->
+          <div class="p-3.5 rounded-xl border border-[#d4af37]/40 bg-[#d4af37]/10 space-y-2.5">
+            <div class="text-xs font-extrabold text-[#eab308]">📦 នាំចេញឯកសារវេបសាយ & បម្រុងទុក</div>
+            <button id="btn-download-html" type="button" class="w-full accent-btn py-2.5 px-3 rounded-xl text-xs font-extrabold shadow cursor-pointer">
+              📦 ទាញ index.html (បង្កប់ការកំណត់ស្រាប់)
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-export-json" type="button" class="py-2 px-3 rounded-xl text-[11px] font-bold border border-current/20 bg-black/15 cursor-pointer">⬇️ Backup JSON</button>
+              <label class="py-2 px-3 rounded-xl text-[11px] font-bold border border-current/20 bg-black/15 text-center cursor-pointer">
+                ⬆️ Restore JSON
+                <input id="file-restore-json" type="file" accept="application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: LOCKED, NON-EDITABLE CREATOR INFORMATION -->
+        <div id="tab-info" class="hidden space-y-4">
+          <div id="locked-creator-container"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 border-t border-current/10 flex items-center justify-between gap-2 shrink-0">
+        <span class="text-[10px] opacity-75">💾 រក្សាទុកអូតូក្នុងម៉ាស៊ីន</span>
+        <button id="btn-save-settings" type="button" class="accent-btn font-extrabold text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-lg hover:brightness-105 transition cursor-pointer">
+          💾 រក្សាទុកការកំណត់
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Baked-In Config Slot for Standalone HTML Export -->
+  <script id="baked-config-script">
+    window.__SKT_BAKED_CONFIG__ = null;
+  </script>
+
+  <!-- Main Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. FROZEN CONSTANTS & STORAGE KEYS
+      // =====================================================================
+      const KHMER_MONTHS = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
+
+      // DEEPLY FROZEN CREATOR INFO — CANNOT BE OVERWRITTEN BY SETTINGS, JSON, OR GITHUB SYNC
+      const LOCKED_CREATOR_INFO = Object.freeze({
+        systemName: 'ប្រព័ន្ធគណនាបង់រំលស់ ស៊ឹម សុគន្ធា',
+        createdDate: 'ថ្ងៃទី ១៤ ខែធ្នូ ឆ្នាំ ២០២៦',
+        developer: 'CHOU DOUTHY',
+        telegramHandle: '@GmThyOP',
+        telegramUrl: 'https://t.me/GmThyOP',
+        phones: Object.freeze([
+          Object.freeze({ display: '+855 76 279 0115', tel: 'tel:+855762790115' }),
+          Object.freeze({ display: '+855 68 681 206', tel: 'tel:+85568681206' })
+        ])
+      });
+
+      const STORAGE_KEYS = {
+        config: 'skt_pro_config_v3',
+        history: 'skt_pro_history_v3',
+        draft: 'skt_pro_draft_v3',
+        contractSeq: 'skt_contract_seq_v3'
+      };
+
+      const STICKER_PRESETS = [
+        { icon: '👑', text: 'VIP ស៊ឹម សុគន្ធា', bg: 'linear-gradient(135deg,#14171f,#292011)', color: '#f3dc87', border: '#d4af37' },
+        { icon: '🔥', text: 'Hot Deal', bg: 'linear-gradient(135deg,#fff7ed,#fed7aa)', color: '#9a3412', border: '#fb923c' },
+        { icon: '✨', text: 'ធានាគុណភាព ១០០%', bg: 'linear-gradient(135deg,#f0fdf4,#bbf7d0)', color: '#166534', border: '#22c55e' },
+        { icon: '💖', text: 'អរគុណភ្ញៀវ VIP', bg: 'linear-gradient(135deg,#fce7f3,#fbcfe8)', color: '#9d174d', border: '#f472b6' },
+        { icon: '🎁', text: 'ថែមឈុតការពារ', bg: 'linear-gradient(135deg,#fefce8,#fef08a)', color: '#854d0e', border: '#facc15' },
+        { icon: '💎', text: 'ប្រម៉ូសិនពិសេស', bg: 'linear-gradient(135deg,#ecfeff,#a5f3fc)', color: '#155e75', border: '#22d3ee' },
+        { icon: '⚡', text: 'អនុម័តរហ័ស', bg: 'linear-gradient(135deg,#1e1b4b,#312e81)', color: '#fde047', border: '#eab308' },
+        { icon: '🌟', text: 'ទំនុកចិត្តខ្ពស់', bg: 'linear-gradient(135deg,#fffbeb,#fde68a)', color: '#92400e', border: '#f59e0b' },
+        { icon: '📱', text: 'ទូរស័ព្ទស្អាត ៩៩%', bg: 'linear-gradient(135deg,#f8fafc,#e2e8f0)', color: '#0f172a', border: '#94a3b8' },
+        { icon: '🌸', text: 'សេវាកម្មល្អឯក', bg: 'linear-gradient(135deg,#fdf2f8,#f9a8d4)', color: '#831843', border: '#ec4899' },
+        { icon: '🛡️', text: 'ធានាត្រឹមត្រូវ', bg: 'linear-gradient(135deg,#ecfdf5,#a7f3d0)', color: '#065f46', border: '#10b981' },
+        { icon: '🎉', text: 'បង់រំលស់ងាយៗ', bg: 'linear-gradient(135deg,#eef2ff,#c7d2fe)', color: '#3730a3', border: '#818cf8' }
+      ];
+
+      const DEFAULT_CONFIG = {
+        shop: {
+          name: 'ស៊ឹម សុគន្ធា',
+          slogan: 'គុណភាព សេវាកម្ម ទំនុកចិត្តខ្ពស់',
+          phones: '070 500 688 / 016 300 688',
+          bankName: 'ABA BANK',
+          accNum: '000 732 503',
+          accName: 'SIM SOKUNTHEA'
+        },
+        rates: {
+          interestRate: 5.5,
+          insuranceRate: 1.8,
+          minInterestMonths: 3,
+          defaultAdminFee: 8,
+          rateMode: 'auto',
+          khrRate: 4050
+        },
+        studio: {
+          theme: 'obsidian-gold',
+          frame: 'kbach-royal',
+          bgImage: null,
+          bgBlur: 4,
+          bgDim: 78
+        },
+        github: {
+          repo: '',
+          branch: 'main',
+          token: ''
+        },
+        telegram: {
+          botToken: '',
+          chatId: ''
+        },
+        logoDataUrl: null,
+        qrDataUrl: null,
+        stickers: []
+      };
+
+      const state = {
+        shop: { ...DEFAULT_CONFIG.shop },
+        rates: { ...DEFAULT_CONFIG.rates },
+        studio: { ...DEFAULT_CONFIG.studio },
+        github: { ...DEFAULT_CONFIG.github },
+        telegram: { ...DEFAULT_CONFIG.telegram },
+        logoDataUrl: null,
+        qrDataUrl: null,
+        vipPhotoUrl: null,
+        stickers: [],
+        selectedStickerId: null,
+        discountType: '$', // '$' or '%'
+        adminFeeEnabled: true,
+        hasInsurance: true,
+        activePreviewTab: 'full',
+        lastCalc: null,
+        history: []
+      };
+
+      let scannerStream = null;
+      let scannerActive = false;
+
+      // =====================================================================
+      // 2. DOM & FORMAT HELPERS
+      // =====================================================================
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) => String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+      const setClassTxt = (cls, v) => document.querySelectorAll('.' + cls).forEach((el) => { el.textContent = v; });
+
+      function sanitizeDecimalInput(el) {
+        if (!el) return;
+        const cleaned = el.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        if (cleaned !== el.value) el.value = cleaned;
+      }
+
+      function parseNum(val) {
+        if (val === null || val === undefined || val === '') return 0;
+        const n = parseFloat(String(val).replace(/[^0-9.]/g, ''));
+        return (isNaN(n) || !isFinite(n)) ? 0 : Math.max(0, n);
+      }
+
+      function fmtUSD(n) {
+        const v = (isNaN(n) || !isFinite(n)) ? 0 : n;
+        return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function calcKHR(usd) {
+        const raw = (isNaN(usd) ? 0 : usd) * (state.rates.khrRate || 4050);
+        if (raw < 100) return Math.round(raw);
+        return Math.round(raw / 100) * 100;
+      }
+
+      function fmtKHR(usd) {
+        return calcKHR(usd).toLocaleString('en-US') + ' ៛';
+      }
+
+      function toast(msg, isErr) {
+        const box = $('toast-box');
+        if (!box) return;
+        const div = document.createElement('div');
+        div.className = 'px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl border transition-all duration-200 ' +
+          (isErr ? 'bg-red-600 text-white border-red-400' : 'bg-[#14171f] text-[#f3dc87] border-[#d4af37]/60');
+        div.textContent = msg;
+        box.appendChild(div);
+        setTimeout(() => {
+          div.style.opacity = '0';
+          setTimeout(() => { if (div.parentNode) div.parentNode.removeChild(div); }, 220);
+        }, 2600);
+      }
+
+      function toISODate(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function getQuickDateISO(kind) {
+        const d = new Date();
+        if (kind === 'next1') return toISODate(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+        if (kind === 'plus30') { d.setDate(d.getDate() + 30); return toISODate(d); }
+        return toISODate(d);
+      }
+
+      function addMonthsSafe(iso, add) {
+        const p = (iso || getQuickDateISO('next1')).split('-');
+        const y = parseInt(p[0], 10) || 2027;
+        const m = (parseInt(p[1], 10) || 1) - 1;
+        const d = parseInt(p[2], 10) || 1;
+        const total = m + add;
+        const ty = y + Math.floor(total / 12);
+        const tm = ((total % 12) + 12) % 12;
+        const maxD = new Date(ty, tm + 1, 0).getDate();
+        return { year: ty, monthIndex: tm, day: Math.min(d, maxD) };
+      }
+
+      function fmtKhmerDate(obj) {
+        return 'ថ្ងៃទី' + String(obj.day).padStart(2, '0') + ' ខែ' + KHMER_MONTHS[obj.monthIndex] + ' ឆ្នាំ' + obj.year;
+      }
+
+      function getKhmerNowTimestamp() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = KHMER_MONTHS[now.getMonth()];
+        const yyyy = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        return 'បង្កើតនៅ: ' + dd + ' ' + mm + ' ' + yyyy + ' • ' + hh + ':' + min;
+      }
+
+      function generateAutoContractNumber() {
+        const now = new Date();
+        const yy = String(now.getFullYear()).slice(-2);
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const dateKey = yy + mm + dd;
+        let seq = 1;
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.contractSeq) || '{}');
+          if (saved.date === dateKey && typeof saved.seq === 'number') seq = saved.seq + 1;
+          localStorage.setItem(STORAGE_KEYS.contractSeq, JSON.stringify({ date: dateKey, seq }));
+        } catch (e) {
+          seq = Math.floor(Math.random() * 900) + 100;
+        }
+        return 'SKT-' + dateKey + '-' + String(seq).padStart(3, '0');
+      }
+
+      function formatKhmerPhone(val) {
+        const digits = String(val || '').replace(/\D/g, '').slice(0, 10);
+        if (digits.length <= 3) return digits;
+        if (digits.length <= 6) return digits.slice(0, 3) + ' ' + digits.slice(3);
+        return digits.slice(0, 3) + ' ' + digits.slice(3, 6) + ' ' + digits.slice(6);
+      }
+
+      function autoDetectOsAndSecurity(modelName) {
+        const m = String(modelName || '').toLowerCase();
+        if (!m) return;
+        // 1) Android brands first (so "Redmi Note 12" / "Reno 11" are not mistaken for iPhone)
+        if (/(samsung|galaxy|\bs2\d|\ba1\d|\ba2\d|\ba3\d|\ba5\d|z\s*fold|z\s*flip)/i.test(m)) {
+          $('inp-os').value = 'Android';
+          $('inp-security').value = 'Knox';
+        } else if (/(oppo|reno|vivo|xiaomi|redmi|poco|huawei|oneplus|realme|tecno|infinix|honor|pixel|nothing|zte|nubia)/i.test(m)) {
+          $('inp-os').value = 'Android';
+          $('inp-security').value = 'AppLock';
+        } else if (/(iphone|ipad|ios|\b(xs|xr|se|x)\b|\b(11|12|13|14|15|16|17)\s*(pro|max|plus|mini|air)?\b)/i.test(m)) {
+          $('inp-os').value = 'iOS';
+          $('inp-security').value = 'AppLock';
+        }
+      }
+
+      function compressImageFile(file, maxW, mime, quality, cb) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            cb(canvas.toDataURL(mime, quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function copyTextSafe(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast(msg);
+        } catch (e) {
+          toast('មិនអាចចម្លងបានទេ', true);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // =====================================================================
+      // 3. DYNAMIC PWA MANIFEST (FULLSCREEN IPHONE / ANDROID APP)
+      // =====================================================================
+      function initPWAManifest() {
+        // On http(s) the real manifest.webmanifest is used (installable). Data-URI fallback only for file://
+        if (location.protocol === 'http:' || location.protocol === 'https:') return;
+        try {
+          const manifest = {
+            name: 'លក់ទូរស័ព្ទដៃទំនើប ស៊ឹម សុគន្ធា',
+            short_name: 'ស៊ឹម សុគន្ធា',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#0f1420',
+            theme_color: '#0f1420'
+          };
+          const dataUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+          const link = $('pwa-manifest-link');
+          if (link) link.setAttribute('href', dataUri);
+        } catch (e) {}
+      }
+
+      // =====================================================================
+      // 4. PERSISTENCE (LOCALSTORAGE + GITHUB CLOUD SYNC)
+      // =====================================================================
+      function getExportableConfig(includeSecrets) {
+        const cfg = {
+          shop: state.shop,
+          rates: state.rates,
+          studio: state.studio,
+          github: {
+            repo: state.github.repo,
+            branch: state.github.branch || 'main',
+            token: includeSecrets ? state.github.token : ''
+          },
+          telegram: {
+            botToken: includeSecrets ? state.telegram.botToken : '',
+            chatId: includeSecrets ? state.telegram.chatId : ''
+          },
+          logoDataUrl: state.logoDataUrl,
+          qrDataUrl: state.qrDataUrl,
+          stickers: state.stickers
+        };
+        return cfg;
+      }
+
+      function saveLocalConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(getExportableConfig(true)));
+        } catch (e) {}
+      }
+
+      function saveLocalHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.history.slice(0, 30)));
+        } catch (e) {}
+      }
+
+      function saveFormDraft() {
+        try {
+          const draft = {
+            price: $('inp-price').value,
+            deposit: $('inp-deposit').value,
+            discount: $('inp-discount').value,
+            discountType: state.discountType,
+            tradeInModel: $('inp-tradein-model').value,
+            tradeInVal: $('inp-tradein-val').value,
+            adminFee: $('inp-admin-fee').value,
+            adminFeeEnabled: state.adminFeeEnabled,
+            months: $('inp-months').value,
+            date: $('inp-date').value,
+            hasInsurance: state.hasInsurance,
+            customer: $('inp-customer').value,
+            custPhone: $('inp-cust-phone').value,
+            model: $('inp-model').value,
+            imei: $('inp-imei').value,
+            contract: $('inp-contract').value,
+            os: $('inp-os').value,
+            security: $('inp-security').value,
+            branch: $('inp-branch').value
+          };
+          localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(draft));
+        } catch (e) {}
+      }
+
+      function loadFormDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.draft);
+          if (!raw) return false;
+          const d = JSON.parse(raw);
+          if (d.price !== undefined) $('inp-price').value = d.price;
+          if (d.deposit !== undefined) $('inp-deposit').value = d.deposit;
+          if (d.discount !== undefined) $('inp-discount').value = d.discount;
+          if (d.discountType) state.discountType = d.discountType;
+          if (d.tradeInModel !== undefined) $('inp-tradein-model').value = d.tradeInModel;
+          if (d.tradeInVal !== undefined) $('inp-tradein-val').value = d.tradeInVal;
+          if (d.adminFee !== undefined) $('inp-admin-fee').value = d.adminFee;
+          if (d.adminFeeEnabled !== undefined) state.adminFeeEnabled = !!d.adminFeeEnabled;
+          if (d.months !== undefined) $('inp-months').value = d.months;
+          if (d.date) $('inp-date').value = d.date;
+          if (d.hasInsurance !== undefined) state.hasInsurance = !!d.hasInsurance;
+          if (d.customer !== undefined) $('inp-customer').value = d.customer;
+          if (d.custPhone !== undefined) $('inp-cust-phone').value = d.custPhone;
+          if (d.model !== undefined) $('inp-model').value = d.model;
+          if (d.imei !== undefined) $('inp-imei').value = d.imei;
+          if (d.contract) $('inp-contract').value = d.contract;
+          if (d.os) $('inp-os').value = d.os;
+          if (d.security) $('inp-security').value = d.security;
+          if (d.branch) $('inp-branch').value = d.branch;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function applyConfigObject(data) {
+        if (!data || typeof data !== 'object') return;
+        if (data.shop) state.shop = { ...DEFAULT_CONFIG.shop, ...data.shop };
+        if (data.rates) state.rates = { ...DEFAULT_CONFIG.rates, ...data.rates };
+        if (data.studio) state.studio = { ...DEFAULT_CONFIG.studio, ...data.studio };
+        if (data.github) {
+          state.github = {
+            repo: data.github.repo || state.github.repo || '',
+            branch: data.github.branch || state.github.branch || 'main',
+            token: data.github.token || state.github.token || ''
+          };
+        }
+        if (data.telegram) {
+          state.telegram = {
+            botToken: data.telegram.botToken || state.telegram.botToken || '',
+            chatId: data.telegram.chatId || state.telegram.chatId || ''
+          };
+        }
+        if (data.logoDataUrl !== undefined) state.logoDataUrl = data.logoDataUrl;
+        if (data.qrDataUrl !== undefined) state.qrDataUrl = data.qrDataUrl;
+        if (Array.isArray(data.stickers)) state.stickers = data.stickers;
+
+        if ($('inp-admin-fee') && !$('inp-price').value) $('inp-admin-fee').value = state.rates.defaultAdminFee;
+        applyStudioVisuals();
+        applyBranding();
+        updateExchangeRateUI();
+        renderPlacedStickers();
+        calculate();
+      }
+
+      // UTF-8 Safe Base64 Encode/Decode for GitHub Contents API
+      function utf8ToBase64(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+      function base64ToUtf8(b64) {
+        return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+      }
+
+      async function pullFromGitHub(showToastMsg) {
+        const repo = (state.github.repo || '').trim();
+        const branch = (state.github.branch || 'main').trim() || 'main';
+        if (!repo) {
+          if (showToastMsg) toast('សូមបញ្ចូលឈ្មោះ GitHub Repository (owner/repo) ជាមុនសិន', true);
+          return;
+        }
+        setTxt('gh-sync-status', '⏳ កំពុងទាញ...');
+        try {
+          const url = `https://raw.githubusercontent.com/${repo}/${branch}/config.json?t=${Date.now()}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          applyConfigObject(json);
+          saveLocalConfig();
+          setTxt('gh-sync-status', '✅ បានទាញរួចរាល់');
+          if (showToastMsg) toast('⬇️ បានទាញការកំណត់ថ្មីពី GitHub រួចរាល់!');
+        } catch (err) {
+          setTxt('gh-sync-status', '⚠️ រកមិនឃើញ config.json');
+          if (showToastMsg) toast('មិនអាចទាញ config.json ពី GitHub បានទេ (ពិនិត្យ repo/branch)', true);
+        }
+      }
+
+      async function pushToGitHub() {
+        const repo = ($('set-gh-repo').value || '').trim();
+        const branch = ($('set-gh-branch').value || 'main').trim() || 'main';
+        const token = ($('set-gh-token').value || '').trim();
+        if (!repo || !token) {
+          toast('សូមបញ្ចូល Repository និង GitHub Token ជាមុនសិន', true);
+          return;
+        }
+        state.github = { repo, branch, token };
+        saveLocalConfig();
+        setTxt('gh-sync-status', '⏳ កំពុង Push...');
+
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/config.json`;
+        const headers = {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        try {
+          let sha = null;
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            sha = existing.sha || null;
+          }
+
+          // Exclude secret tokens from public config.json pushed to GitHub
+          const publicCfg = getExportableConfig(false);
+          const bodyPayload = {
+            message: 'Update Sim Sokunthea shop config.json',
+            content: utf8ToBase64(JSON.stringify(publicCfg, null, 2)),
+            branch: branch
+          };
+          if (sha) bodyPayload.sha = sha;
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(bodyPayload)
+          });
+          if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+
+          setTxt('gh-sync-status', '✅ បាន Push រួចរាល់');
+          toast('☁️ បាន Push ការកំណត់ទៅ GitHub រួចរាល់!');
+        } catch (err) {
+          setTxt('gh-sync-status', '❌ Push បរាជ័យ');
+          toast('Push ទៅ GitHub មិនបានសម្រេច (ពិនិត្យ Token/Repo)', true);
+        }
+      }
+
+      // =====================================================================
+      // 5. LOCKED READ-ONLY CREATOR INFO RENDERER
+      // =====================================================================
+      function renderLockedCreatorInfo() {
+        const container = $('locked-creator-container');
+        if (!container) return;
+        const info = LOCKED_CREATOR_INFO;
+        container.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-2xl border border-[#d4af37]/40 bg-black/25 space-y-4 select-none">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#d4af37]/25 flex-wrap">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl accent-btn flex items-center justify-center text-lg font-extrabold shadow-md shrink-0">ℹ️</div>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-extrabold text-[#eab308]">ព័ត៌មានប្រព័ន្ធ & អ្នកបង្កើត</div>
+                  <div class="text-[11px] opacity-75 truncate">${info.systemName}</div>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#d4af37]/15 text-[#f3dc87] border border-[#d4af37]/40">
+                🔒 ព័ត៌មានអ្នកអភិវឌ្ឍន៍ (មិនអាចកែប្រែបាន)
+              </span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl border border-current/10 bg-black/15 flex items-center justify-between gap-2">
+                <span class="opacity-70">💻 ឈ្មោះប្រព័ន្ធ</span>
+                <span class="font-bold text-right">${info.systemName}</span>
+              </div>
+
+              <div class="p-3 rounded-xl border border-current/10 bg-black/15 flex items-center justify-between gap-2">
+                <span class="opacity-70">📅 ថ្ងៃខែឆ្នាំបង្កើត</span>
+                <span class="font-bold text-right">${info.createdDate}</span>
+              </div>
+
+              <div class="p-3 rounded-xl border border-[#d4af37]/30 bg-[#d4af37]/10 flex items-center justify-between gap-2">
+                <span class="opacity-80">👨‍💻 អ្នកបង្កើត (Developer)</span>
+                <span class="font-num text-sm font-extrabold text-[#eab308] tracking-wide">${info.developer}</span>
+              </div>
+
+              <div class="p-3 rounded-xl border border-sky-400/30 bg-sky-500/10 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="opacity-85 font-semibold">✈️ Telegram: <span class="font-num font-extrabold text-sky-300">${info.telegramHandle}</span></span>
+                  <button type="button" data-copy-locked="${info.telegramHandle}" class="locked-copy-btn px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[10px] font-bold cursor-pointer">📋 ចម្លង</button>
+                </div>
+                <a href="${info.telegramUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition">
+                  <span>✈️</span>
+                  <span>ផ្ញើសារ Telegram (${info.telegramHandle})</span>
+                </a>
+              </div>
+
+              <div class="p-3 rounded-xl border border-emerald-400/30 bg-emerald-500/10 space-y-2">
+                <div class="opacity-85 font-semibold">📞 លេខទូរស័ព្ទទំនាក់ទំនង</div>
+                <div class="space-y-2">
+                  ${info.phones.map((p) => `
+                    <div class="flex items-center gap-1.5">
+                      <a href="${p.tel}" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-300 font-num font-extrabold text-xs transition">
+                        <span>📱</span>
+                        <span>${p.display}</span>
+                      </a>
+                      <button type="button" data-copy-locked="${p.display}" class="locked-copy-btn px-2.5 py-2 rounded-xl bg-black/25 hover:bg-black/40 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold cursor-pointer">📋</button>
+                    </div>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>`;
+
+        container.querySelectorAll('.locked-copy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-copy-locked');
+            copyTextSafe(val, '📋 បានចម្លង ' + val + ' រួចរាល់!');
+          });
+        });
+      }
+
+      // =====================================================================
+      // 6. LIVE EXCHANGE RATE (USD -> KHR)
+      // =====================================================================
+      function updateExchangeRateUI() {
+        const r = Math.round(state.rates.khrRate || 4050);
+        const fmt = r.toLocaleString('en-US');
+        setTxt('hdr-rate-text', '1$ = ' + fmt + ' ៛');
+        setClassTxt('sync-rate', '1$ = ' + fmt + ' ៛');
+        const isAuto = state.rates.rateMode === 'auto';
+        if ($('btn-rate-auto')) $('btn-rate-auto').className = 'py-1.5 rounded-lg text-xs cursor-pointer ' + (isAuto ? 'font-extrabold accent-btn' : 'font-semibold opacity-70');
+        if ($('btn-rate-manual')) $('btn-rate-manual').className = 'py-1.5 rounded-lg text-xs cursor-pointer ' + (!isAuto ? 'font-extrabold accent-btn' : 'font-semibold opacity-70');
+        if ($('manual-rate-box')) $('manual-rate-box').classList.toggle('hidden', isAuto);
+        if ($('set-khr-rate')) $('set-khr-rate').value = r;
+      }
+
+      function fetchLiveExchangeRate(showToastMsg) {
+        const spin = $('hdr-rate-spin');
+        if (spin) spin.classList.add('spin-once');
+        fetch('https://open.er-api.com/v6/latest/USD')
+          .then((res) => res.json())
+          .then((data) => {
+            if (data && data.rates && data.rates.KHR) {
+              const clean = Math.round(data.rates.KHR);
+              if (clean >= 3500 && clean <= 5000) {
+                state.rates.khrRate = clean;
+                updateExchangeRateUI();
+                calculate();
+                if (showToastMsg) toast('🏦 អត្រាធនាគារថ្មី: 1$ = ' + clean.toLocaleString('en-US') + ' ៛');
+              }
+            }
+            if (spin) spin.classList.remove('spin-once');
+          })
+          .catch(() => {
+            if (spin) spin.classList.remove('spin-once');
+            if (showToastMsg) toast('ប្រើអត្រាបម្រុង: 1$ = ' + state.rates.khrRate.toLocaleString('en-US') + ' ៛');
+          });
+      }
+
+      // =====================================================================
+      // 7. STUDIO VISUALS & BRANDING
+      // =====================================================================
+      function applyStudioVisuals() {
+        document.body.setAttribute('data-theme', state.studio.theme || 'obsidian-gold');
+        const frame = state.studio.frame || 'kbach-royal';
+        const showKbach = (frame === 'kbach-royal' || frame === 'diamond-luxe');
+        const hasImg = !!state.studio.bgImage;
+        const blurPx = state.studio.bgBlur || 0;
+        const dimPct = (state.studio.bgDim !== undefined ? state.studio.bgDim : 78) / 100;
+
+        document.querySelectorAll('.export-poster').forEach((poster) => {
+          poster.setAttribute('data-frame', frame);
+          const corners = poster.querySelector('.kbach-corners-group');
+          if (corners) corners.style.display = showKbach ? 'block' : 'none';
+          const lotus = poster.querySelector('.lotus-crown');
+          if (lotus) lotus.style.display = (frame === 'none' || frame === 'apple-minimal') ? 'none' : 'flex';
+          const bg = poster.querySelector('.poster-bg-img');
+          const ov = poster.querySelector('.poster-bg-overlay');
+          if (bg && ov) {
+            if (hasImg) {
+              bg.style.display = 'block';
+              bg.style.backgroundImage = 'url("' + state.studio.bgImage + '")';
+              bg.style.filter = 'blur(' + blurPx + 'px)';
+              ov.style.display = 'block';
+              ov.style.background = 'rgba(255, 253, 248, ' + dimPct + ')';
+            } else {
+              bg.style.display = 'none';
+              ov.style.display = 'none';
+            }
+          }
+        });
+
+        if ($('btn-remove-bg-img')) $('btn-remove-bg-img').classList.toggle('hidden', !hasImg);
+        setTxt('lbl-bg-blur', blurPx + 'px');
+        setTxt('lbl-bg-dim', Math.round(dimPct * 100) + '%');
+        if ($('rng-bg-blur')) $('rng-bg-blur').value = blurPx;
+        if ($('rng-bg-dim')) $('rng-bg-dim').value = Math.round(dimPct * 100);
+
+        document.querySelectorAll('.frame-pick-btn').forEach((btn) => {
+          const act = btn.getAttribute('data-pick-frame') === frame;
+          btn.className = 'frame-pick-btn py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer transition ' +
+            (act ? 'border-[#d4af37] bg-[#d4af37]/25' : 'border-current/15 bg-black/10');
+        });
+      }
+
+      function applyBranding() {
+        setTxt('hdr-shop-name', state.shop.name);
+        setClassTxt('sync-shop-title', 'លក់ទូរស័ព្ទដៃទំនើប ' + state.shop.name);
+        setClassTxt('sync-slogan', state.shop.slogan);
+        setClassTxt('sync-phones', state.shop.phones);
+        setClassTxt('sync-bank-name', state.shop.bankName);
+        setClassTxt('sync-acc-num', state.shop.accNum);
+        setClassTxt('sync-acc-name', state.shop.accName);
+
+        if ($('set-shop-name')) $('set-shop-name').value = state.shop.name;
+        if ($('set-slogan')) $('set-slogan').value = state.shop.slogan;
+        if ($('set-phones')) $('set-phones').value = state.shop.phones;
+        if ($('set-bank')) $('set-bank').value = state.shop.bankName;
+        if ($('set-acc-num')) $('set-acc-num').value = state.shop.accNum;
+        if ($('set-acc-name')) $('set-acc-name').value = state.shop.accName;
+
+        if ($('set-int-rate')) $('set-int-rate').value = state.rates.interestRate;
+        if ($('set-ins-rate')) $('set-ins-rate').value = state.rates.insuranceRate;
+        if ($('set-min-int')) $('set-min-int').value = state.rates.minInterestMonths;
+        if ($('set-default-admin')) $('set-default-admin').value = state.rates.defaultAdminFee;
+
+        if ($('set-gh-repo')) $('set-gh-repo').value = state.github.repo || '';
+        if ($('set-gh-branch')) $('set-gh-branch').value = state.github.branch || 'main';
+        if ($('set-gh-token')) $('set-gh-token').value = state.github.token || '';
+        if ($('set-tg-token')) $('set-tg-token').value = state.telegram.botToken || '';
+        if ($('set-tg-chatid')) $('set-tg-chatid').value = state.telegram.chatId || '';
+
+        const hasLogo = !!state.logoDataUrl;
+        if ($('hdr-logo-img')) { $('hdr-logo-img').src = state.logoDataUrl || ''; $('hdr-logo-img').classList.toggle('hidden', !hasLogo); }
+        if ($('hdr-logo-svg')) $('hdr-logo-svg').classList.toggle('hidden', hasLogo);
+        document.querySelectorAll('.sync-logo-img').forEach((im) => { im.src = state.logoDataUrl || ''; im.classList.toggle('hidden', !hasLogo); });
+        document.querySelectorAll('.sync-logo-svg').forEach((sv) => sv.classList.toggle('hidden', hasLogo));
+        if ($('btn-del-logo')) $('btn-del-logo').classList.toggle('hidden', !hasLogo);
+
+        const hasQr = !!state.qrDataUrl;
+        document.querySelectorAll('.sync-qr-img').forEach((im) => { im.src = state.qrDataUrl || ''; im.classList.toggle('hidden', !hasQr); });
+        document.querySelectorAll('.sync-qr-ph').forEach((ph) => ph.classList.toggle('hidden', hasQr));
+        if ($('btn-del-qr')) $('btn-del-qr').classList.toggle('hidden', !hasQr);
+      }
+
+      // =====================================================================
+      // 8. EXACT VERIFIED INSTALLMENT CALCULATION
+      // =====================================================================
+      function calculate() {
+        const price = parseNum($('inp-price').value);
+        const rawDisc = parseNum($('inp-discount').value);
+        const discAmount = price > 0
+          ? (state.discountType === '%' ? Math.min(price, price * (rawDisc / 100)) : Math.min(price, rawDisc))
+          : 0;
+        const effectivePrice = Math.max(0, price - discAmount);
+
+        $('btn-disc-type').textContent = state.discountType;
+        const discSumEl = $('disc-summary-txt');
+        if (discAmount > 0 && price > 0) {
+          discSumEl.classList.remove('hidden');
+          discSumEl.textContent = 'បញ្ចុះ ' + fmtUSD(discAmount) + ' → តម្លៃថ្មី: ' + fmtUSD(effectivePrice);
+        } else {
+          discSumEl.classList.add('hidden');
+        }
+
+        const rawDep = parseNum($('inp-deposit').value);
+        const tradeInVal = parseNum($('inp-tradein-val').value);
+        const downPayment = price > 0 ? Math.min(effectivePrice, rawDep) : rawDep;
+
+        const adminFee = state.adminFeeEnabled ? parseNum($('inp-admin-fee').value) : 0;
+        const upfrontUSD = downPayment + adminFee;
+        const upfrontKHR = fmtKHR(upfrontUSD);
+        const rateNum = Math.round(state.rates.khrRate || 4050);
+
+        // Admin Fee Switch Visual
+        $('btn-admin-toggle').setAttribute('aria-checked', state.adminFeeEnabled ? 'true' : 'false');
+        $('btn-admin-toggle').className = 'relative inline-flex h-6 w-11 items-center rounded-full transition cursor-pointer shrink-0 ' + (state.adminFeeEnabled ? 'bg-emerald-500' : 'bg-gray-600');
+        $('admin-toggle-dot').className = 'inline-block h-4 w-4 transform rounded-full bg-white shadow transition ' + (state.adminFeeEnabled ? 'translate-x-6' : 'translate-x-1');
+
+        // Upfront Updates
+        setTxt('hero-upfront-usd', fmtUSD(upfrontUSD));
+        setTxt('hero-upfront-khr', upfrontKHR);
+        setTxt('hero-upfront-sub', 'កក់ ' + fmtUSD(downPayment) + ' + រដ្ឋបាល ' + fmtUSD(adminFee) + ' • 1$ = ' + rateNum.toLocaleString('en-US') + ' ៛');
+        $('box-upfront-formula').innerHTML = 'កក់ ' + fmtUSD(downPayment) + ' + ' + fmtUSD(adminFee) + ' = <span class="text-[#eab308]">' + fmtUSD(upfrontUSD) + '</span>';
+        setTxt('box-upfront-khr', upfrontKHR);
+        setTxt('mob-upfront', 'បង់ដំបូង ' + fmtUSD(upfrontUSD));
+
+        setTxt('rcp-deposit', fmtUSD(downPayment));
+        setTxt('rcp-admin-fee', fmtUSD(adminFee));
+        setTxt('rcp-upfront-usd', fmtUSD(upfrontUSD));
+        setTxt('rcp-upfront-khr', upfrontKHR);
+        setTxt('vip-upfront-usd', fmtUSD(upfrontUSD));
+        setTxt('vip-upfront-khr', upfrontKHR);
+        setTxt('rcp-auto-timestamp', getKhmerNowTimestamp());
+
+        updateChangeCalculator(upfrontUSD);
+        saveFormDraft();
+
+        const rawM = parseInt($('inp-months').value, 10);
+        const months = (!isNaN(rawM) && rawM >= 1) ? Math.min(60, rawM) : 8;
+        const startISO = $('inp-date').value || getQuickDateISO('next1');
+
+        const intRate = Math.max(0, state.rates.interestRate);
+        const insRate = Math.max(0, state.rates.insuranceRate);
+        const minIntM = Math.max(1, Math.round(state.rates.minInterestMonths || 3));
+        const hasIns = state.hasInsurance;
+
+        // Insurance Toggle Styling
+        $('btn-ins-on').className = 'py-2.5 px-3 rounded-lg text-xs transition cursor-pointer ' + (hasIns ? 'font-extrabold accent-btn shadow-sm' : 'font-semibold opacity-70 hover:opacity-100');
+        $('btn-ins-off').className = 'py-2.5 px-3 rounded-lg text-xs transition cursor-pointer ' + (!hasIns ? 'font-extrabold bg-gray-700 text-white shadow-sm' : 'font-semibold opacity-70 hover:opacity-100');
+
+        setTxt('rate-badge', 'ការ ' + intRate + '% • ធានា ' + insRate + '%');
+        setTxt('hero-term', months + ' ខែ');
+        setTxt('rcp-term-badge', months + ' ខែ');
+        setTxt('hero-ins-badge', hasIns ? 'មានធានារ៉ាប់រង' : 'អត់មានធានារ៉ាប់រង');
+
+        const customer = $('inp-customer').value.trim() || '—';
+        const custPhone = $('inp-cust-phone').value.trim() || '';
+        const model = $('inp-model').value.trim() || '—';
+        const imei = $('inp-imei').value.trim() || '';
+        const contract = $('inp-contract').value.trim() || '—';
+        const os = $('inp-os').value || 'iOS';
+        const security = $('inp-security').value || 'AppLock';
+        const branch = $('inp-branch').value || 'សាខាផ្សារដីហុយ (ផ្លូវ 1986)';
+
+        setTxt('rcp-customer', customer);
+        setTxt('rcp-model', model);
+        setTxt('rcp-contract', contract);
+        setTxt('rcp-security', security + ' (' + os + ')');
+        setTxt('rcp-branch-top', branch);
+        $('rcp-insurance').textContent = hasIns ? 'មាន' : 'អត់មាន';
+        $('rcp-insurance').className = hasIns ? 'font-bold text-emerald-600' : 'font-bold text-gray-500';
+        setTxt('vip-model', model !== '—' ? model : 'ទូរស័ព្ទដៃទំនើប');
+
+        if (imei) {
+          $('rcp-imei-wrap').classList.remove('hidden');
+          setTxt('rcp-imei', imei);
+        } else {
+          $('rcp-imei-wrap').classList.add('hidden');
+        }
+
+        // Financed Principal P
+        const P = Math.max(0, effectivePrice - downPayment - tradeInVal);
+        const monthlyInterest = P * (intRate / 100);
+        const monthlyInsurance = hasIns ? P * (insRate / 100) : 0;
+
+        // Render 5-Term Comparison Strip
+        const cmpTerms = [3, 6, 8, 9, 12];
+        $('term-compare-grid').innerHTML = cmpTerms.map((tm) => {
+          const mp = price > 0 ? (P / tm) + monthlyInterest + monthlyInsurance : 0;
+          const act = tm === months;
+          return '<button type="button" data-cmp-m="' + tm + '" class="cmp-term-btn p-2 rounded-xl border text-center transition cursor-pointer ' +
+            (act ? 'accent-btn border-transparent shadow-sm' : 'border-current/15 bg-black/15 hover:border-[#d4af37]/50') + '">' +
+            '<div class="text-[10px] font-bold opacity-85">' + tm + ' ខែ</div>' +
+            '<div class="font-num text-[11px] font-extrabold mt-0.5">' + (price > 0 ? fmtUSD(mp) : '—') + '</div></button>';
+        }).join('');
+        $('term-compare-grid').querySelectorAll('.cmp-term-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $('inp-months').value = btn.getAttribute('data-cmp-m');
+            calculate();
+          });
+        });
+
+        // Discount visuals on posters
+        const hasDisc = discAmount > 0 && price > 0;
+        $('rcp-price-orig').classList.toggle('hidden', !hasDisc);
+        $('rcp-disc-badge').classList.toggle('hidden', !hasDisc);
+        $('vip-price-orig').classList.toggle('hidden', !hasDisc);
+        $('vip-disc-badge').classList.toggle('hidden', !hasDisc);
+        if (hasDisc) {
+          setTxt('rcp-price-orig', fmtUSD(price));
+          setTxt('rcp-disc-badge', '-' + fmtUSD(discAmount));
+          setTxt('vip-price-orig', fmtUSD(price));
+          setTxt('vip-disc-badge', '-' + fmtUSD(discAmount));
+        }
+
+        const tbody = $('rcp-tbody');
+
+        if (price <= 0) {
+          state.lastCalc = null;
+          setTxt('hero-monthly-usd', '$0.00');
+          setTxt('hero-monthly-khr', '≈ 0 ៛');
+          setTxt('mob-monthly', '$0.00');
+          setTxt('hero-bd-prin', '$0.00');
+          setTxt('hero-bd-int', '$0.00');
+          setTxt('hero-bd-ins', hasIns ? '$0.00' : 'អត់មាន');
+          setTxt('hero-financed', '$0.00');
+          setTxt('hero-payoff1', '—');
+          setTxt('ins-monthly-text', hasIns ? '+$0.00 / ខែ' : '$0.00 / ខែ (បិទ)');
+          setTxt('rcp-price', '$0.00');
+          setTxt('rcp-financed', '$0.00');
+          setTxt('rcp-monthly-usd', '$0.00');
+          setTxt('rcp-monthly-khr', '0 ៛');
+          setTxt('vip-price', '$0.00');
+          setTxt('vip-financed', '$0.00');
+          ['6', '8', '12'].forEach((t) => { setTxt('vip-m' + t, '$0.00'); setTxt('vip-m' + t + '-khr', '0 ៛'); });
+          tbody.innerHTML = '<tr><td colspan="4" class="py-10 px-4 text-center text-gray-400 text-xs">✨ សូមវាយបញ្ចូល <b>តម្លៃទូរស័ព្ទ ($)</b> ដើម្បីគណនាភ្លាមៗ</td></tr>';
+          updateReverseBudgetHint();
+          return;
+        }
+
+        const monthlyPrincipal = P / months;
+        const monthlyTotal = monthlyPrincipal + monthlyInterest + monthlyInsurance;
+        const monthlyKHR = fmtKHR(monthlyTotal);
+
+        setTxt('ins-monthly-text', hasIns ? '+' + fmtUSD(monthlyInsurance) + ' / ខែ' : '$0.00 / ខែ (បិទ)');
+        setTxt('hero-bd-prin', fmtUSD(monthlyPrincipal));
+        setTxt('hero-bd-int', fmtUSD(monthlyInterest));
+        setTxt('hero-bd-ins', hasIns ? fmtUSD(monthlyInsurance) : 'អត់មាន');
+
+        let htmlRows = '';
+        let firstPayoff = 0;
+        const scheduleRows = [];
+        const minIntCap = Math.min(minIntM, months);
+
+        for (let k = 1; k <= months; k++) {
+          const remainingPrincipal = P * ((months - k + 1) / months);
+          const interestMonthsCharged = Math.max(1, minIntCap - k + 1);
+          const payoff = remainingPrincipal + (interestMonthsCharged * monthlyInterest) + monthlyInsurance;
+          if (k === 1) firstPayoff = payoff;
+          const dateObj = addMonthsSafe(startISO, k - 1);
+          const dKh = fmtKhmerDate(dateObj);
+          scheduleRows.push({ month: k, dateObj, date: dKh, monthly: monthlyTotal, payoff });
+
+          const zebra = k % 2 === 0 ? 'bg-[#faf7ef]/85' : 'bg-white/80';
+          htmlRows += '<tr class="' + zebra + '">' +
+            '<td class="py-2.5 px-2.5 sm:px-3.5 text-center font-bold whitespace-nowrap">ខែទី ' + k + '</td>' +
+            '<td class="py-2.5 px-2.5 sm:px-3.5 opacity-85 whitespace-nowrap">' + dKh + '</td>' +
+            '<td class="font-num py-2.5 px-2.5 sm:px-3.5 text-right font-bold whitespace-nowrap">' + fmtUSD(monthlyTotal) + '</td>' +
+            '<td class="font-num py-2.5 px-2.5 sm:px-3.5 text-right font-extrabold text-[#9a6f0c] whitespace-nowrap">' + fmtUSD(payoff) + '</td>' +
+            '</tr>';
+        }
+        tbody.innerHTML = htmlRows;
+
+        setTxt('hero-monthly-usd', fmtUSD(monthlyTotal));
+        setTxt('hero-monthly-khr', '≈ ' + monthlyKHR);
+        setTxt('mob-monthly', fmtUSD(monthlyTotal));
+        setTxt('hero-financed', fmtUSD(P));
+        setTxt('hero-payoff1', fmtUSD(firstPayoff));
+
+        setTxt('rcp-price', fmtUSD(effectivePrice));
+        setTxt('rcp-financed', fmtUSD(P));
+        setTxt('rcp-monthly-usd', fmtUSD(monthlyTotal));
+        setTxt('rcp-monthly-khr', monthlyKHR);
+
+        setTxt('vip-price', fmtUSD(effectivePrice));
+        setTxt('vip-financed', fmtUSD(P));
+        [6, 8, 12].forEach((tm) => {
+          const mp = (P / tm) + monthlyInterest + monthlyInsurance;
+          setTxt('vip-m' + tm, fmtUSD(mp));
+          setTxt('vip-m' + tm + '-khr', fmtKHR(mp));
+        });
+
+        state.lastCalc = {
+          price, discAmount, effectivePrice, downPayment, tradeInVal,
+          adminFee, adminFeeEnabled: state.adminFeeEnabled,
+          upfrontUSD, upfrontKHR, financed: P, months, hasInsurance: hasIns,
+          monthlyTotal, monthlyKHR, firstPayoff, customer, custPhone, model,
+          imei, contract, os, security, branch, startISO, scheduleRows
+        };
+
+        updateReverseBudgetHint();
+      }
+
+      // =====================================================================
+      // 9. SMART TOOLS: REVERSE BUDGET & MIXED USD/KHR CHANGE CALCULATOR
+      // =====================================================================
+      let computedReverseDeposit = null;
+      function updateReverseBudgetHint() {
+        const target = parseNum($('inp-target-monthly').value);
+        const price = parseNum($('inp-price').value);
+        const rawDisc = parseNum($('inp-discount').value);
+        const discAmt = price > 0 ? (state.discountType === '%' ? Math.min(price, price * (rawDisc / 100)) : Math.min(price, rawDisc)) : 0;
+        const effPrice = Math.max(0, price - discAmt);
+        const tradeIn = parseNum($('inp-tradein-val').value);
+        const months = Math.max(1, parseInt($('inp-months').value, 10) || 8);
+
+        if (effPrice <= 0 || target <= 0) {
+          computedReverseDeposit = null;
+          setTxt('reverse-result-txt', 'បញ្ចូលតម្លៃទូរស័ព្ទ និងលុយដែលភ្ញៀវចង់បង់ប្រចាំខែ');
+          return;
+        }
+        const rateSum = (1 / months) + (state.rates.interestRate / 100) + (state.hasInsurance ? state.rates.insuranceRate / 100 : 0);
+        const maxP = target / rateSum;
+        const neededDeposit = Math.max(0, Math.ceil((effPrice - tradeIn - maxP) * 100) / 100);
+        computedReverseDeposit = Math.min(effPrice, neededDeposit);
+        setTxt('reverse-result-txt', '👉 ដើម្បីបង់ ≈ ' + fmtUSD(target) + '/ខែ (' + months + 'ខែ) ត្រូវកក់ប្រហែល: ' + fmtUSD(computedReverseDeposit));
+      }
+
+      function updateChangeCalculator(upfrontUSD) {
+        const box = $('change-result-box');
+        if (!box) return;
+        const cashUsd = parseNum($('inp-cash-usd').value);
+        const cashKhr = parseNum($('inp-cash-khr').value);
+        const rate = Math.round(state.rates.khrRate || 4050);
+
+        if (cashUsd <= 0 && cashKhr <= 0) {
+          box.innerHTML = '<div class="opacity-70 text-center">បញ្ចូលប្រាក់ដែលភ្ញៀវហុចឱ្យ ដើម្បីគណនាលុយអាប់</div>';
+          return;
+        }
+
+        const paidTotalUSD = cashUsd + (cashKhr / rate);
+        const diffUSD = paidTotalUSD - upfrontUSD;
+
+        if (diffUSD < -0.005) {
+          const shortUSD = Math.abs(diffUSD);
+          box.innerHTML = '<div class="text-red-400 font-bold text-center">⚠️ នៅខ្វះ: ' + fmtUSD(shortUSD) + ' (≈ ' + fmtKHR(shortUSD) + ')</div>';
+          return;
+        }
+
+        if (Math.abs(diffUSD) <= 0.005) {
+          box.innerHTML = '<div class="text-emerald-300 font-bold text-center">✅ គ្រប់ចំនួនល្មម (គ្មានលុយអាប់)</div>';
+          return;
+        }
+
+        const wholeDollars = Math.floor(diffUSD);
+        const remCents = diffUSD - wholeDollars;
+        const remKHR = calcKHR(remCents);
+        const smartSplit = wholeDollars > 0 && remKHR > 0
+          ? '$' + wholeDollars + ' + ' + remKHR.toLocaleString('en-US') + ' ៛'
+          : (wholeDollars > 0 ? '$' + wholeDollars : remKHR.toLocaleString('en-US') + ' ៛');
+
+        box.innerHTML =
+          '<div class="flex justify-between"><span>អាប់ជាដុល្លារ:</span><span class="font-extrabold text-[#fde047]">' + fmtUSD(diffUSD) + '</span></div>' +
+          '<div class="flex justify-between"><span>អាប់ជារៀល:</span><span class="font-extrabold text-emerald-300">' + fmtKHR(diffUSD) + '</span></div>' +
+          '<div class="flex justify-between pt-1 border-t border-emerald-400/20"><span>✨ អាប់ឆ្លាតវៃ:</span><span class="font-extrabold text-white">' + smartSplit + '</span></div>';
+      }
+
+      // =====================================================================
+      // 10. IMEI CAMERA BARCODE SCANNER
+      // =====================================================================
+      function stopImeiScanner() {
+        scannerActive = false;
+        if (scannerStream) {
+          scannerStream.getTracks().forEach((t) => t.stop());
+          scannerStream = null;
+        }
+        $('scanner-modal').classList.add('hidden');
+        $('scanner-modal').classList.remove('flex');
+      }
+
+      async function startImeiScanner() {
+        if (!('BarcodeDetector' in window)) {
+          toast('កម្មវិធីរុករកនេះមិនទាន់គាំទ្រស្គែនបាកូដអូតូទេ សូមវាយលេខ IMEI ដោយផ្ទាល់', true);
+          $('inp-imei').focus();
+          return;
+        }
+        try {
+          scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          const video = $('scanner-video');
+          video.srcObject = scannerStream;
+          await video.play();
+          $('scanner-modal').classList.remove('hidden');
+          $('scanner-modal').classList.add('flex');
+          scannerActive = true;
+
+          const detector = new window.BarcodeDetector({ formats: ['code_128', 'ean_13', 'qr_code', 'code_39'] });
+          const scanLoop = async () => {
+            if (!scannerActive) return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                $('inp-imei').value = codes[0].rawValue;
+                stopImeiScanner();
+                calculate();
+                toast('📷 បានស្គែន IMEI: ' + codes[0].rawValue);
+                return;
+              }
+            } catch (e) {}
+            requestAnimationFrame(scanLoop);
+          };
+          requestAnimationFrame(scanLoop);
+        } catch (err) {
+          toast('មិនអាចបើកកាមេរ៉ាបានទេ (សូមអនុញ្ញាតសិទ្ធិកាមេរ៉ា)', true);
+        }
+      }
+
+      // =====================================================================
+      // 11. STICKER STUDIO (DRAG, SCALE, ROTATE, DELETE)
+      // =====================================================================
+      function renderStickerPicker() {
+        const grid = $('sticker-picker-grid');
+        if (!grid) return;
+        grid.innerHTML = STICKER_PRESETS.map((s, idx) =>
+          '<button type="button" data-sticker-idx="' + idx + '" class="add-sticker-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold shadow-sm hover:scale-105 transition cursor-pointer" style="background:' + s.bg + ';color:' + s.color + ';border:1.5px solid ' + s.border + ';"><span>' + s.icon + '</span><span>' + s.text + '</span></button>'
+        ).join('');
+        grid.querySelectorAll('.add-sticker-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-sticker-idx'), 10);
+            addPlacedSticker({ type: 'preset', preset: STICKER_PRESETS[idx] });
+            saveLocalConfig();
+            toast('✨ បានបន្ថែម Sticker លើតារាង!');
+          });
+        });
+      }
+
+      function addPlacedSticker(opts) {
+        const id = 'stk_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+        const offset = (state.stickers.length % 5) * 20;
+        state.stickers.push({
+          id, type: opts.type, preset: opts.preset || null, imgSrc: opts.imgSrc || null,
+          x: 24 + offset, y: 110 + offset, scale: 1, rot: 0
+        });
+        state.selectedStickerId = id;
+        renderPlacedStickers();
+      }
+
+      function renderPlacedStickers() {
+        setTxt('sticker-count-badge', String(state.stickers.length));
+        ['sticker-layer-full', 'sticker-layer-vip'].forEach((layerId) => {
+          const layer = $(layerId);
+          if (!layer) return;
+          layer.innerHTML = '';
+          state.stickers.forEach((st) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'placed-sticker' + (state.selectedStickerId === st.id ? ' is-selected' : '');
+            wrap.style.left = st.x + 'px';
+            wrap.style.top = st.y + 'px';
+            wrap.style.transform = 'scale(' + st.scale + ') rotate(' + st.rot + 'deg)';
+
+            const ctrls = document.createElement('div');
+            ctrls.className = 'sticker-controls';
+            ctrls.innerHTML = '<button type="button" class="sticker-ctrl-btn" data-act="bigger">+</button><button type="button" class="sticker-ctrl-btn" data-act="smaller">−</button><button type="button" class="sticker-ctrl-btn" data-act="rotate">↻</button><button type="button" class="sticker-ctrl-btn del-btn" data-act="delete">✕</button>';
+            ctrls.addEventListener('pointerdown', (e) => e.stopPropagation());
+            ctrls.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const act = e.target.getAttribute('data-act');
+              if (!act) return;
+              if (act === 'bigger') st.scale = Math.min(2.2, +(st.scale + 0.15).toFixed(2));
+              if (act === 'smaller') st.scale = Math.max(0.5, +(st.scale - 0.15).toFixed(2));
+              if (act === 'rotate') st.rot = (st.rot + 15) % 360;
+              if (act === 'delete') { state.stickers = state.stickers.filter((x) => x.id !== st.id); state.selectedStickerId = null; }
+              renderPlacedStickers();
+              saveLocalConfig();
+            });
+            wrap.appendChild(ctrls);
+
+            if (st.type === 'preset' && st.preset) {
+              const badge = document.createElement('div');
+              badge.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-md whitespace-nowrap';
+              badge.style.background = st.preset.bg;
+              badge.style.color = st.preset.color;
+              badge.style.border = '2px solid ' + st.preset.border;
+              badge.innerHTML = '<span>' + esc(st.preset.icon) + '</span><span>' + esc(st.preset.text) + '</span>';
+              wrap.appendChild(badge);
+            } else if (st.type === 'image' && st.imgSrc && /^data:image\//.test(st.imgSrc)) {
+              const im = document.createElement('img');
+              im.src = st.imgSrc;
+              im.className = 'w-20 h-20 object-contain rounded-xl drop-shadow-md pointer-events-none';
+              wrap.appendChild(im);
+            }
+
+            let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+            wrap.addEventListener('pointerdown', (e) => {
+              if (e.target.closest('.sticker-controls')) return;
+              e.stopPropagation();
+              state.selectedStickerId = st.id;
+              layer.querySelectorAll('.placed-sticker').forEach((el) => el.classList.remove('is-selected'));
+              wrap.classList.add('is-selected');
+              dragging = true; sx = e.clientX; sy = e.clientY; ox = st.x; oy = st.y;
+              if (wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId);
+            });
+            wrap.addEventListener('pointermove', (e) => {
+              if (!dragging) return;
+              st.x = ox + (e.clientX - sx);
+              st.y = oy + (e.clientY - sy);
+              wrap.style.left = st.x + 'px';
+              wrap.style.top = st.y + 'px';
+            });
+            wrap.addEventListener('pointerup', () => { if (dragging) { dragging = false; saveLocalConfig(); } });
+            wrap.addEventListener('pointercancel', () => { dragging = false; });
+            layer.appendChild(wrap);
+          });
+        });
+      }
+
+      // =====================================================================
+      // 12. QUOTE LINK, TELEGRAM BOT, .ICS CALENDAR, PNG & HISTORY
+      // =====================================================================
+      function copyShareableQuoteLink() {
+        const c = state.lastCalc;
+        if (!c) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true); return; }
+        try {
+          const params = new URLSearchParams();
+          params.set('p', String(c.price));
+          if (c.downPayment > 0) params.set('d', String(c.downPayment));
+          if (c.discAmount > 0) { params.set('disc', $('inp-discount').value); params.set('dt', state.discountType); }
+          if (c.tradeInVal > 0) params.set('ti', String(c.tradeInVal));
+          params.set('m', String(c.months));
+          params.set('ins', c.hasInsurance ? '1' : '0');
+          params.set('af', c.adminFeeEnabled ? String(c.adminFee) : '0');
+          if (c.model && c.model !== '—') params.set('mod', c.model);
+          if (c.customer && c.customer !== '—') params.set('cust', c.customer);
+          const base = window.location.href.split('?')[0];
+          const fullUrl = base + '?' + params.toString();
+          copyTextSafe(fullUrl, '🔗 បានចម្លងលីងតារាងសម្រង់តម្លៃរួចរាល់!');
+        } catch (e) {
+          toast('មិនអាចបង្កើតលីងបានទេ', true);
+        }
+      }
+
+      function applyQuoteFromURL() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (!params.has('p')) return false;
+          $('inp-price').value = params.get('p') || '';
+          $('inp-deposit').value = params.get('d') || '';
+          if (params.has('disc')) $('inp-discount').value = params.get('disc');
+          if (params.has('dt')) state.discountType = params.get('dt') === '%' ? '%' : '$';
+          if (params.has('ti')) $('inp-tradein-val').value = params.get('ti');
+          if (params.has('m')) $('inp-months').value = params.get('m');
+          if (params.has('ins')) state.hasInsurance = params.get('ins') !== '0';
+          if (params.has('af')) {
+            const af = parseNum(params.get('af'));
+            state.adminFeeEnabled = af > 0;
+            if (af > 0) $('inp-admin-fee').value = String(af);
+          }
+          if (params.has('mod')) {
+            $('inp-model').value = params.get('mod');
+            autoDetectOsAndSecurity(params.get('mod'));
+          }
+          if (params.has('cust')) $('inp-customer').value = params.get('cust');
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function buildQuoteMessageText(full) {
+        const c = state.lastCalc;
+        if (!c) return null;
+        const lines = [
+          '✨ លក់ទូរស័ព្ទដៃទំនើប ' + state.shop.name,
+          '💎 ' + state.shop.slogan,
+          '━━━━━━━━━━━━━━',
+          c.customer !== '—' ? '👤 អតិថិជន: ' + c.customer : null,
+          c.custPhone ? '📞 ទូរស័ព្ទភ្ញៀវ: ' + c.custPhone : null,
+          c.model !== '—' ? '📱 ម៉ូដែល: ' + c.model : null,
+          c.imei ? '🔢 IMEI: ' + c.imei : null,
+          c.discAmount > 0
+            ? '💵 តម្លៃទូរស័ព្ទ: ' + fmtUSD(c.effectivePrice) + ' (ដើម ' + fmtUSD(c.price) + ', បញ្ចុះ ' + fmtUSD(c.discAmount) + ')'
+            : '💵 តម្លៃទូរស័ព្ទ: ' + fmtUSD(c.price),
+          '💰 ប្រាក់កក់: ' + fmtUSD(c.downPayment),
+          c.tradeInVal > 0 ? '🔄 បាយដូរទូរស័ព្ទចាស់: ' + fmtUSD(c.tradeInVal) : null,
+          '📋 សេវារដ្ឋបាល: ' + fmtUSD(c.adminFee),
+          '✅ ប្រាក់ត្រូវបង់ថ្ងៃទិញ: ' + fmtUSD(c.upfrontUSD) + ' (' + c.upfrontKHR + ')',
+          '📌 ប្រាក់នៅសល់: ' + fmtUSD(c.financed),
+          '📅 រយៈពេល: ' + c.months + ' ខែ | ធានារ៉ាប់រង: ' + (c.hasInsurance ? 'មាន' : 'អត់មាន'),
+          '🔥 ប្រាក់បង់ប្រចាំខែ: ' + fmtUSD(c.monthlyTotal) + ' (' + c.monthlyKHR + ')',
+          '⚡ បង់ផ្តាច់ខែទី ១: ' + fmtUSD(c.firstPayoff)
+        ].filter(Boolean);
+
+        if (full && c.scheduleRows && c.scheduleRows.length) {
+          lines.push('━━━━━━━━━━━━━━', '📅 តារាងបង់ប្រាក់ប្រចាំខែ:');
+          c.scheduleRows.forEach((r) => {
+            lines.push('• ខែទី ' + r.month + ' (' + r.date + '): ' + fmtUSD(r.monthly) + ' | បង់ផ្តាច់ ' + fmtUSD(r.payoff));
+          });
+        }
+        lines.push('━━━━━━━━━━━━━━', '📍 ' + c.branch, '📞 ' + state.shop.phones);
+        return lines.join('\n');
+      }
+
+      async function sendOrShareTelegram() {
+        const txt = buildQuoteMessageText(false);
+        if (!txt) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true); return; }
+
+        const botToken = (state.telegram.botToken || '').trim();
+        const chatId = (state.telegram.chatId || '').trim();
+        if (botToken && chatId) {
+          try {
+            const res = await fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ chat_id: chatId, text: txt })
+            });
+            if (res.ok) {
+              toast('✈️ បានបញ្ជូនរបាយការណ៍ចូល Telegram ហាងរួចរាល់!');
+              return;
+            }
+          } catch (e) {}
+        }
+        const url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(txt);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      function downloadCalendarICS() {
+        const c = state.lastCalc;
+        if (!c || !c.scheduleRows || !c.scheduleRows.length) {
+          toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true);
+          return;
+        }
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Sim Sokunthea//Installment Reminder//KM'
+        ];
+        c.scheduleRows.forEach((r) => {
+          const y = r.dateObj.year;
+          const m = String(r.dateObj.monthIndex + 1).padStart(2, '0');
+          const d = String(r.dateObj.day).padStart(2, '0');
+          const ymd = '' + y + m + d;
+          const nextDay = new Date(y, r.dateObj.monthIndex, r.dateObj.day + 1);
+          const ymdEnd = '' + nextDay.getFullYear() + String(nextDay.getMonth() + 1).padStart(2, '0') + String(nextDay.getDate()).padStart(2, '0');
+          const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+          lines.push(
+            'BEGIN:VEVENT',
+            'UID:skt-' + Date.now() + '-' + r.month + '@simsokunthea',
+            'DTSTAMP:' + stamp,
+            'DTSTART;VALUE=DATE:' + ymd,
+            'DTEND;VALUE=DATE:' + ymdEnd,
+            'SUMMARY:បង់រំលស់ទូរស័ព្ទ ' + state.shop.name + ' (ខែទី ' + r.month + ' - ' + fmtUSD(r.monthly) + ')',
+            'DESCRIPTION:ប្រាក់បង់ប្រចាំខែ ' + fmtUSD(r.monthly) + ' | បង់ផ្តាច់ ' + fmtUSD(r.payoff) + ' | ' + state.shop.phones,
+            'BEGIN:VALARM',
+            'TRIGGER:-PT9H',
+            'ACTION:DISPLAY',
+            'DESCRIPTION:ថ្ងៃត្រូវបង់រំលស់ទូរស័ព្ទ',
+            'END:VALARM',
+            'END:VEVENT'
+          );
+        });
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SimSokunthea_Payment_Reminders.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        toast('📅 បានទាញយកថ្ងៃរំលឹក (.ics) សម្រាប់ប្រតិទិន iPhone!');
+      }
+
+      async function exportOrSharePNG() {
+        if (!state.lastCalc) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true); return; }
+        if (typeof window.html2canvas !== 'function') { toast('សូមភ្ជាប់អ៊ីនធឺណិត ដើម្បីទាញរូបភាព PNG', true); return; }
+
+        const targetEl = state.activePreviewTab === 'vip' ? $('poster-vip') : $('poster-full');
+        const btn = $('btn-export-png');
+        const orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳ កំពុងបង្កើត...</span>';
+        targetEl.classList.add('exporting-mode');
+
+        try {
+          const canvas = await window.html2canvas(targetEl, { scale: 2.5, useCORS: true, backgroundColor: null, logging: false });
+          targetEl.classList.remove('exporting-mode');
+          const fname = 'SimSokunthea_' + (state.activePreviewTab === 'vip' ? 'VIP' : 'Schedule') + '.png';
+
+          if (navigator.canShare && typeof canvas.toBlob === 'function') {
+            const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+            if (blob) {
+              const file = new File([blob], fname, { type: 'image/png' });
+              if (navigator.canShare({ files: [file] })) {
+                try {
+                  await navigator.share({ files: [file], title: 'តារាងបង់រំលស់ ស៊ឹម សុគន្ធា' });
+                  btn.disabled = false; btn.innerHTML = orig;
+                  toast('📤 បានផ្ញើរូបភាពរួចរាល់!');
+                  return;
+                } catch (shareErr) {}
+              }
+            }
+          }
+
+          const link = document.createElement('a');
+          link.download = fname;
+          link.href = canvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          toast('🖼️ បានទាញយករូបភាព PNG រួចរាល់!');
+        } catch (e) {
+          targetEl.classList.remove('exporting-mode');
+          toast('មានបញ្ហាក្នុងការបង្កើតរូបភាព PNG', true);
+        }
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+
+      function saveCurrentToHistory() {
+        if (!state.lastCalc) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true); return; }
+        const entry = { ...state.lastCalc, scheduleRows: [], docId: String(Date.now()), createdAt: Date.now() };
+        state.history.unshift(entry);
+        saveLocalHistory();
+        renderHistoryList();
+        toast('💾 បានរក្សាទុកក្នុងប្រវត្តិរួចរាល់!');
+      }
+
+      function renderHistoryList() {
+        const box = $('history-list');
+        if (!box) return;
+        if (!state.history.length) {
+          box.innerHTML = '<div class="text-center py-12 text-xs opacity-60">មិនទាន់មានប្រវត្តិគណនានៅឡើយទេ</div>';
+          return;
+        }
+        box.innerHTML = state.history.map((h) =>
+          '<div class="p-3 rounded-xl border border-current/15 bg-black/15 flex items-center justify-between gap-2">' +
+          '<div class="min-w-0 cursor-pointer flex-1 load-hist-item" data-hid="' + esc(h.docId) + '">' +
+          '<div class="text-xs font-bold truncate">' + esc(h.customer !== '—' ? h.customer : 'អតិថិជនទូទៅ') + ' • ' + esc(h.model !== '—' ? h.model : 'ទូរស័ព្ទ') + '</div>' +
+          '<div class="font-num text-[11px] text-[#eab308] font-bold mt-0.5">' + fmtUSD(h.effectivePrice || h.price) + ' • បង់ដំបូង ' + fmtUSD(h.upfrontUSD) + ' → ' + fmtUSD(h.monthlyTotal) + '/ខែ (' + esc(h.months) + 'ខែ)</div>' +
+          '</div>' +
+          '<button type="button" data-del-hid="' + esc(h.docId) + '" class="del-hist-btn w-7 h-7 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold cursor-pointer shrink-0">✕</button>' +
+          '</div>'
+        ).join('');
+
+        box.querySelectorAll('.load-hist-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const found = state.history.find((x) => x.docId === el.getAttribute('data-hid'));
+            if (!found) return;
+            $('inp-price').value = found.price || '';
+            $('inp-deposit').value = found.downPayment || '';
+            $('inp-discount').value = found.discAmount || '';
+            state.discountType = '$';
+            $('inp-tradein-val').value = found.tradeInVal || '';
+            $('inp-admin-fee').value = found.adminFee !== undefined ? found.adminFee : state.rates.defaultAdminFee;
+            state.adminFeeEnabled = found.adminFeeEnabled !== undefined ? found.adminFeeEnabled : true;
+            $('inp-months').value = found.months || 8;
+            $('inp-customer').value = found.customer === '—' ? '' : (found.customer || '');
+            $('inp-cust-phone').value = found.custPhone || '';
+            $('inp-model').value = found.model === '—' ? '' : (found.model || '');
+            $('inp-imei').value = found.imei || '';
+            $('inp-contract').value = found.contract === '—' ? '' : (found.contract || '');
+            if (found.startISO) $('inp-date').value = found.startISO;
+            state.hasInsurance = !!found.hasInsurance;
+            calculate();
+            $('history-drawer').classList.add('hidden');
+            $('history-drawer').classList.remove('flex');
+            toast('បានបើកទិន្នន័យពីប្រវត្តិរួចរាល់');
+          });
+        });
+
+        box.querySelectorAll('.del-hist-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const docId = btn.getAttribute('data-del-hid');
+            state.history = state.history.filter((x) => x.docId !== docId);
+            saveLocalHistory();
+            renderHistoryList();
+          });
+        });
+      }
+
+      function downloadBakedHTML() {
+        try {
+          const clone = document.documentElement.cloneNode(true);
+          const cfg = clone.querySelector('#baked-config-script');
+          if (cfg) {
+            cfg.textContent = '\n    window.__SKT_BAKED_CONFIG__ = ' + JSON.stringify(getExportableConfig(false)) + ';\n  ';
+          }
+          ['settings-modal', 'history-drawer', 'scanner-modal'].forEach((id) => {
+            const el = clone.querySelector('#' + id);
+            if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+          });
+          const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          toast('📦 បានទាញយក index.html បង្កប់ការកំណត់ស្រាប់រួចរាល់!');
+        } catch (e) {
+          toast('មានបញ្ហាក្នុងការនាំចេញឯកសារ', true);
+        }
+      }
+
+      function clearNewCustomer() {
+        $('inp-price').value = '';
+        $('inp-deposit').value = '';
+        $('inp-discount').value = '';
+        state.discountType = '$';
+        $('inp-tradein-model').value = '';
+        $('inp-tradein-val').value = '';
+        $('inp-target-monthly').value = '';
+        $('inp-cash-usd').value = '';
+        $('inp-cash-khr').value = '';
+        $('inp-admin-fee').value = state.rates.defaultAdminFee;
+        state.adminFeeEnabled = true;
+        $('inp-months').value = '8';
+        $('inp-customer').value = '';
+        $('inp-cust-phone').value = '';
+        $('inp-model').value = '';
+        $('inp-imei').value = '';
+        $('inp-contract').value = generateAutoContractNumber();
+        $('inp-date').value = getQuickDateISO('next1');
+        state.hasInsurance = true;
+        state.vipPhotoUrl = null;
+        $('vip-photo-wrap').classList.add('hidden');
+        $('btn-del-vip-photo').classList.add('hidden');
+        $('file-vip-photo').value = '';
+        calculate();
+        toast('✨ បានសម្អាតសម្រាប់ភ្ញៀវថ្មីរួចរាល់!');
+      }
+
+      // =====================================================================
+      // 13. EVENT BINDINGS
+      // =====================================================================
+      function bindEvents() {
+        ['inp-price', 'inp-deposit', 'inp-discount', 'inp-tradein-val', 'inp-admin-fee', 'inp-months', 'inp-target-monthly', 'inp-cash-usd', 'inp-cash-khr'].forEach((id) => {
+          const el = $(id);
+          if (el) el.addEventListener('input', () => { sanitizeDecimalInput(el); calculate(); });
+        });
+
+        ['inp-date', 'inp-customer', 'inp-imei', 'inp-contract', 'inp-os', 'inp-security', 'inp-branch'].forEach((id) => {
+          const el = $(id);
+          if (el) { el.addEventListener('input', calculate); el.addEventListener('change', calculate); }
+        });
+
+        $('inp-cust-phone').addEventListener('input', (e) => {
+          e.target.value = formatKhmerPhone(e.target.value);
+          calculate();
+        });
+
+        $('inp-model').addEventListener('input', (e) => {
+          autoDetectOsAndSecurity(e.target.value);
+          calculate();
+        });
+
+        $('btn-auto-contract').addEventListener('click', () => {
+          $('inp-contract').value = generateAutoContractNumber();
+          calculate();
+          toast('⚡ បានបង្កើតលេខកិច្ចព្រមព្រៀងថ្មី!');
+        });
+
+        // Quick Deposit Chips
+        document.querySelectorAll('.dep-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const price = parseNum($('inp-price').value);
+            if (price <= 0) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true); $('inp-price').focus(); return; }
+            const pct = parseNum(btn.getAttribute('data-dep-pct'));
+            const dep = Math.round((price * (pct / 100)) * 100) / 100;
+            $('inp-deposit').value = dep === 0 ? '' : String(dep);
+            calculate();
+          });
+        });
+
+        document.querySelectorAll('.dep-fixed-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $('inp-deposit').value = btn.getAttribute('data-dep-fixed');
+            calculate();
+          });
+        });
+
+        // Quick Discount Negotiation
+        document.querySelectorAll('.disc-quick-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.discountType = '$';
+            $('inp-discount').value = btn.getAttribute('data-disc-quick');
+            calculate();
+          });
+        });
+        $('btn-disc-type').addEventListener('click', () => {
+          state.discountType = state.discountType === '$' ? '%' : '$';
+          calculate();
+        });
+        $('btn-clear-discount').addEventListener('click', () => {
+          $('inp-discount').value = '';
+          calculate();
+        });
+
+        // Smart Tool Drawers
+        $('btn-toggle-reverse').addEventListener('click', () => $('reverse-panel').classList.toggle('hidden'));
+        $('btn-close-reverse').addEventListener('click', () => $('reverse-panel').classList.add('hidden'));
+        $('btn-apply-reverse').addEventListener('click', () => {
+          if (computedReverseDeposit === null) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទ និងលុយចង់បង់/ខែ', true); return; }
+          $('inp-deposit').value = computedReverseDeposit === 0 ? '' : String(computedReverseDeposit);
+          calculate();
+          toast('✓ បានដាក់ប្រាក់កក់ ' + fmtUSD(computedReverseDeposit));
+        });
+
+        $('btn-toggle-tradein').addEventListener('click', () => $('tradein-panel').classList.toggle('hidden'));
+        $('btn-clear-tradein').addEventListener('click', () => {
+          $('inp-tradein-model').value = '';
+          $('inp-tradein-val').value = '';
+          $('tradein-panel').classList.add('hidden');
+          calculate();
+        });
+
+        $('btn-toggle-change').addEventListener('click', () => $('change-calc-drawer').classList.toggle('hidden'));
+        $('btn-clear-change').addEventListener('click', () => {
+          $('inp-cash-usd').value = '';
+          $('inp-cash-khr').value = '';
+          calculate();
+        });
+        document.querySelectorAll('.cash-quick-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const addUsd = parseNum(btn.getAttribute('data-add-usd'));
+            const addKhr = parseNum(btn.getAttribute('data-add-khr'));
+            if (addUsd > 0) $('inp-cash-usd').value = String(parseNum($('inp-cash-usd').value) + addUsd);
+            if (addKhr > 0) $('inp-cash-khr').value = String(parseNum($('inp-cash-khr').value) + addKhr);
+            calculate();
+          });
+        });
+
+        // Admin Fee & Insurance
+        $('btn-admin-toggle').addEventListener('click', () => { state.adminFeeEnabled = !state.adminFeeEnabled; calculate(); });
+        $('btn-ins-on').addEventListener('click', () => { state.hasInsurance = true; calculate(); });
+        $('btn-ins-off').addEventListener('click', () => { state.hasInsurance = false; calculate(); });
+
+        // Date Quick Chips
+        document.querySelectorAll('.date-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $('inp-date').value = getQuickDateISO(btn.getAttribute('data-date-quick'));
+            calculate();
+          });
+        });
+
+        // Customer Panel & VIP Photo & IMEI Scanner
+        $('btn-toggle-cust').addEventListener('click', () => {
+          $('cust-panel').classList.toggle('hidden');
+          $('cust-arrow').classList.toggle('rotate-180');
+        });
+        $('btn-scan-imei').addEventListener('click', startImeiScanner);
+        $('btn-close-scanner').addEventListener('click', stopImeiScanner);
+        $('scanner-modal').addEventListener('click', (e) => { if (e.target === $('scanner-modal')) stopImeiScanner(); });
+
+        $('file-vip-photo').addEventListener('change', (e) => {
+          if (e.target.files[0]) {
+            compressImageFile(e.target.files[0], 720, 'image/jpeg', 0.82, (url) => {
+              state.vipPhotoUrl = url;
+              $('vip-photo-img').src = url;
+              $('vip-photo-wrap').classList.remove('hidden');
+              $('btn-del-vip-photo').classList.remove('hidden');
+              toast('📸 បានដាក់រូបទូរស័ព្ទលើកាត VIP!');
+            });
+          }
+        });
+        $('btn-del-vip-photo').addEventListener('click', () => {
+          state.vipPhotoUrl = null;
+          $('vip-photo-wrap').classList.add('hidden');
+          $('btn-del-vip-photo').classList.add('hidden');
+          $('file-vip-photo').value = '';
+        });
+
+        // Dual Preview Switcher
+        const switchPreview = (tab) => {
+          state.activePreviewTab = tab;
+          $('poster-full').classList.toggle('hidden', tab !== 'full');
+          $('poster-vip').classList.toggle('hidden', tab !== 'vip');
+          $('btn-tab-full').className = 'py-2.5 px-3 rounded-xl text-xs transition cursor-pointer ' + (tab === 'full' ? 'font-extrabold accent-btn shadow-sm' : 'font-bold opacity-75 hover:opacity-100');
+          $('btn-tab-vip').className = 'py-2.5 px-3 rounded-xl text-xs transition cursor-pointer ' + (tab === 'vip' ? 'font-extrabold accent-btn shadow-sm' : 'font-bold opacity-75 hover:opacity-100');
+        };
+        $('btn-tab-full').addEventListener('click', () => switchPreview('full'));
+        $('btn-tab-vip').addEventListener('click', () => switchPreview('vip'));
+
+        // Fast Action Hub & Mobile Dock
+        $('btn-export-png').addEventListener('click', exportOrSharePNG);
+        $('mob-btn-png').addEventListener('click', exportOrSharePNG);
+        $('btn-copy-quote-link').addEventListener('click', copyShareableQuoteLink);
+        $('mob-btn-link').addEventListener('click', copyShareableQuoteLink);
+        $('btn-share-telegram').addEventListener('click', sendOrShareTelegram);
+        $('btn-download-ics').addEventListener('click', downloadCalendarICS);
+        $('btn-copy-short').addEventListener('click', () => {
+          const txt = buildQuoteMessageText(false);
+          if (!txt) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true); return; }
+          copyTextSafe(txt, '💬 បានចម្លងសារខ្លីរួចរាល់!');
+        });
+        $('mob-btn-copy').addEventListener('click', () => {
+          const txt = buildQuoteMessageText(false);
+          if (!txt) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true); return; }
+          copyTextSafe(txt, '💬 បានចម្លងសារខ្លីរួចរាល់!');
+        });
+        $('btn-copy-full').addEventListener('click', () => {
+          const txt = buildQuoteMessageText(true);
+          if (!txt) { toast('សូមបញ្ចូលតម្លៃទូរស័ព្ទជាមុនសិន', true); return; }
+          copyTextSafe(txt, '📋 បានចម្លងសារពេញរួចរាល់!');
+        });
+        $('btn-save-history').addEventListener('click', saveCurrentToHistory);
+        $('btn-print-pdf').addEventListener('click', () => window.print());
+        $('btn-new-customer').addEventListener('click', clearNewCustomer);
+        $('mob-btn-new').addEventListener('click', clearNewCustomer);
+
+        // Exchange Rate Refresh
+        const refreshRate = () => { state.rates.rateMode = 'auto'; updateExchangeRateUI(); fetchLiveExchangeRate(true); };
+        $('btn-hdr-refresh-rate').addEventListener('click', refreshRate);
+        $('btn-set-refresh-rate').addEventListener('click', refreshRate);
+
+        // History Drawer
+        $('btn-open-history').addEventListener('click', () => { renderHistoryList(); $('history-drawer').classList.remove('hidden'); $('history-drawer').classList.add('flex'); });
+        $('btn-close-history').addEventListener('click', () => { $('history-drawer').classList.add('hidden'); $('history-drawer').classList.remove('flex'); });
+        $('history-drawer').addEventListener('click', (e) => { if (e.target === $('history-drawer')) { $('history-drawer').classList.add('hidden'); $('history-drawer').classList.remove('flex'); } });
+
+        // Settings Modal (UNLOCKED — NO PIN)
+        const openSettings = () => {
+          renderLockedCreatorInfo();
+          $('settings-modal').classList.remove('hidden');
+          $('settings-modal').classList.add('flex');
+        };
+        const closeSettings = () => { $('settings-modal').classList.add('hidden'); $('settings-modal').classList.remove('flex'); };
+
+        $('btn-open-settings').addEventListener('click', openSettings);
+        $('btn-close-settings').addEventListener('click', closeSettings);
+        $('settings-modal').addEventListener('click', (e) => { if (e.target === $('settings-modal')) closeSettings(); });
+
+        // 5 Settings Tabs
+        document.querySelectorAll('.set-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const which = btn.getAttribute('data-set-tab');
+            if (which === 'info') renderLockedCreatorInfo();
+            ['shop', 'style', 'formula', 'github', 'info'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== which));
+            document.querySelectorAll('.set-tab-btn').forEach((b) => {
+              const act = b.getAttribute('data-set-tab') === which;
+              b.className = 'set-tab-btn py-2 px-1 rounded-xl text-[9px] sm:text-xs font-bold cursor-pointer ' + (act ? 'accent-btn' : 'bg-black/15');
+            });
+          });
+        });
+
+        // Uploads & Studio Customization
+        $('file-logo').addEventListener('change', (e) => {
+          if (e.target.files[0]) compressImageFile(e.target.files[0], 420, 'image/webp', 0.85, (url) => { state.logoDataUrl = url; applyBranding(); saveLocalConfig(); toast('បានដាក់ឡូហ្គោហាង!'); });
+        });
+        $('file-qr').addEventListener('change', (e) => {
+          if (e.target.files[0]) compressImageFile(e.target.files[0], 420, 'image/webp', 0.88, (url) => { state.qrDataUrl = url; applyBranding(); saveLocalConfig(); toast('បានដាក់ QR ធនាគារ!'); });
+        });
+        $('btn-del-logo').addEventListener('click', () => { state.logoDataUrl = null; $('file-logo').value = ''; applyBranding(); saveLocalConfig(); });
+        $('btn-del-qr').addEventListener('click', () => { state.qrDataUrl = null; $('file-qr').value = ''; applyBranding(); saveLocalConfig(); });
+
+        document.querySelectorAll('.theme-pick-btn').forEach((btn) => {
+          btn.addEventListener('click', () => { state.studio.theme = btn.getAttribute('data-pick-theme'); applyStudioVisuals(); saveLocalConfig(); });
+        });
+        document.querySelectorAll('.frame-pick-btn').forEach((btn) => {
+          btn.addEventListener('click', () => { state.studio.frame = btn.getAttribute('data-pick-frame'); applyStudioVisuals(); saveLocalConfig(); });
+        });
+
+        $('file-bg-image').addEventListener('change', (e) => {
+          if (e.target.files[0]) compressImageFile(e.target.files[0], 1080, 'image/jpeg', 0.72, (url) => { state.studio.bgImage = url; applyStudioVisuals(); saveLocalConfig(); toast('បានដាក់រូបភាពផ្ទៃខាងក្រោយ!'); });
+        });
+        $('btn-remove-bg-img').addEventListener('click', () => { state.studio.bgImage = null; $('file-bg-image').value = ''; applyStudioVisuals(); saveLocalConfig(); });
+        $('rng-bg-blur').addEventListener('input', (e) => { state.studio.bgBlur = parseInt(e.target.value, 10) || 0; applyStudioVisuals(); saveLocalConfig(); });
+        $('rng-bg-dim').addEventListener('input', (e) => { state.studio.bgDim = parseInt(e.target.value, 10) || 0; applyStudioVisuals(); saveLocalConfig(); });
+
+        $('file-custom-sticker').addEventListener('change', (e) => {
+          if (e.target.files[0]) compressImageFile(e.target.files[0], 300, 'image/webp', 0.85, (url) => { addPlacedSticker({ type: 'image', imgSrc: url }); saveLocalConfig(); toast('បានបន្ថែម Sticker!'); });
+        });
+        $('btn-clear-stickers').addEventListener('click', () => { state.stickers = []; state.selectedStickerId = null; renderPlacedStickers(); saveLocalConfig(); });
+
+        document.querySelectorAll('.export-poster').forEach((p) => {
+          p.addEventListener('pointerdown', (e) => {
+            if (!e.target.closest('.placed-sticker') && state.selectedStickerId) { state.selectedStickerId = null; renderPlacedStickers(); }
+          });
+        });
+
+        // Rate Mode
+        $('btn-rate-auto').addEventListener('click', () => { state.rates.rateMode = 'auto'; updateExchangeRateUI(); fetchLiveExchangeRate(true); });
+        $('btn-rate-manual').addEventListener('click', () => { state.rates.rateMode = 'manual'; updateExchangeRateUI(); });
+        $('set-khr-rate').addEventListener('input', (e) => {
+          const v = Math.round(parseNum(e.target.value));
+          if (v >= 100) { state.rates.khrRate = v; updateExchangeRateUI(); calculate(); }
+        });
+        document.querySelectorAll('.khr-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.rates.khrRate = parseInt(btn.getAttribute('data-khr-preset'), 10);
+            $('set-khr-rate').value = state.rates.khrRate;
+            updateExchangeRateUI();
+            calculate();
+          });
+        });
+
+        // GitHub Sync & Exports
+        $('btn-gh-push').addEventListener('click', pushToGitHub);
+        $('btn-gh-pull').addEventListener('click', () => {
+          state.github.repo = ($('set-gh-repo').value || '').trim();
+          state.github.branch = ($('set-gh-branch').value || 'main').trim() || 'main';
+          saveLocalConfig();
+          pullFromGitHub(true);
+        });
+        $('btn-download-html').addEventListener('click', downloadBakedHTML);
+        $('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(getExportableConfig(false), null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'sim_sokunthea_backup.json';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          toast('⬇️ បានទាញយកឯកសារ Backup JSON!');
+        });
+        $('file-restore-json').addEventListener('change', (e) => {
+          if (!e.target.files[0]) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              applyConfigObject(JSON.parse(ev.target.result));
+              saveLocalConfig();
+              toast('⬆️ បាន Restore ការកំណត់រួចរាល់!');
+            } catch (err) { toast('ឯកសារ JSON មិនត្រឹមត្រូវទេ', true); }
+          };
+          reader.readAsText(e.target.files[0]);
+        });
+
+        // Save Settings
+        $('btn-save-settings').addEventListener('click', () => {
+          state.shop = {
+            name: $('set-shop-name').value.trim() || DEFAULT_CONFIG.shop.name,
+            slogan: $('set-slogan').value.trim() || DEFAULT_CONFIG.shop.slogan,
+            phones: $('set-phones').value.trim() || DEFAULT_CONFIG.shop.phones,
+            bankName: $('set-bank').value.trim() || DEFAULT_CONFIG.shop.bankName,
+            accNum: $('set-acc-num').value.trim() || DEFAULT_CONFIG.shop.accNum,
+            accName: $('set-acc-name').value.trim() || DEFAULT_CONFIG.shop.accName
+          };
+          state.rates.interestRate = parseNum($('set-int-rate').value);
+          state.rates.insuranceRate = parseNum($('set-ins-rate').value);
+          state.rates.minInterestMonths = Math.max(1, Math.round(parseNum($('set-min-int').value) || 3));
+          state.rates.defaultAdminFee = parseNum($('set-default-admin').value);
+          if (state.rates.rateMode === 'manual') {
+            const mr = Math.round(parseNum($('set-khr-rate').value));
+            if (mr >= 100) state.rates.khrRate = mr;
+          }
+          state.github = {
+            repo: ($('set-gh-repo').value || '').trim(),
+            branch: ($('set-gh-branch').value || 'main').trim() || 'main',
+            token: ($('set-gh-token').value || '').trim()
+          };
+          state.telegram = {
+            botToken: ($('set-tg-token').value || '').trim(),
+            chatId: ($('set-tg-chatid').value || '').trim()
+          };
+          $('inp-admin-fee').value = state.rates.defaultAdminFee;
+          applyBranding();
+          applyStudioVisuals();
+          updateExchangeRateUI();
+          calculate();
+          saveLocalConfig();
+          closeSettings();
+          toast('✅ បានរក្សាទុកការកំណត់រួចរាល់!');
+        });
+      }
+
+      // =====================================================================
+      // 14. INITIALIZATION
+      // =====================================================================
+      function init() {
+        initPWAManifest();
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+        }
+        if (window.__SKT_BAKED_CONFIG__) applyConfigObject(window.__SKT_BAKED_CONFIG__);
+        try {
+          const localCfg = localStorage.getItem(STORAGE_KEYS.config);
+          if (localCfg) applyConfigObject(JSON.parse(localCfg));
+          const localHist = localStorage.getItem(STORAGE_KEYS.history);
+          if (localHist) state.history = JSON.parse(localHist);
+        } catch (e) {}
+
+        $('inp-date').value = getQuickDateISO('next1');
+        $('inp-admin-fee').value = state.rates.defaultAdminFee;
+
+        const loadedFromUrl = applyQuoteFromURL();
+        if (!loadedFromUrl) {
+          const hadDraft = loadFormDraft();
+          if (!hadDraft || !$('inp-contract').value) {
+            $('inp-contract').value = generateAutoContractNumber();
+          }
+        } else {
+          if (!$('inp-contract').value) $('inp-contract').value = generateAutoContractNumber();
+        }
+
+        applyStudioVisuals();
+        applyBranding();
+        renderStickerPicker();
+        renderPlacedStickers();
+        renderLockedCreatorInfo();
+        updateExchangeRateUI();
+        bindEvents();
+        calculate();
+
+        if (state.rates.rateMode === 'auto') fetchLiveExchangeRate(false);
+        if (state.github.repo) pullFromGitHub(false);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
